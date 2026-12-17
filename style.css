@@ -8,7 +8,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex San
 .wrap{max-width:980px;margin:0 auto;padding:0 16px}
 header{background:#14110e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23c6a052' stroke-opacity='.22' stroke-width='1'%3E%3Cpath d='M28 6l6 16 16 6-16 6-6 16-6-16-16-6 16-6z'/%3E%3Crect x='17' y='17' width='22' height='22' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E");border-bottom:2px solid var(--gold)}
 .bar{display:flex;justify-content:space-between;align-items:center;min-height:64px}
-.logo{color:var(--gold2);font:800 26px/1 "Noto Kufi Arabic",sans-serif;text-decoration:none;letter-spacing:0}
+.logo{color:var(--gold2);font:800 26px/1 "Noto Kufi Arabic",sans-serif;text-decoration:none;letter-spacing:0;display:flex;flex-direction:column;gap:5px}
+.logo small{font:500 12px/1 "IBM Plex Sans Arabic",sans-serif;color:#cfc6b8}
 .back{color:#f3ede3;font-size:15px}
 .nav{display:flex;gap:14px;align-items:center}.cv{color:#14110e;background:var(--gold2);border-radius:20px;padding:4px 12px;text-decoration:none;font-weight:700}
 h1,h2,h3{font-family:"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif}
