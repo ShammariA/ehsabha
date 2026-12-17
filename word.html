@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تعديل ملف Word أونلاين من الجوال مجاناً | احسبها</title>
+<title>تعديل ملف Word أونلاين من الجوال مجاناً | شيل الليلة</title>
 <meta name="description" content="افتح ملف Word وعدّله من الجوال أو الكمبيوتر مجاناً بدون برامج: كتابة عربي، خط عريض، عناوين، قوائم، وحفظ كملف Word أو PDF. ملفك ما يطلع من جهازك.">
 <link rel="icon" href="icon.png">
 <link rel="canonical" href="https://shammaria.github.io/ehsabha/word.html">
@@ -26,7 +26,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
-<header><div class="wrap bar"><a class="logo" href="./">احسبها</a><a href="./" class="back">كل الأدوات</a></div></header>
+<header><div class="wrap bar"><a class="logo" href="./">شيل الليلة</a><span class="nav"><a href="convert.html" class="back cv">⚡ تحويل ملف</a><a href="./" class="back">كل الأدوات</a></span></div></header>
 <main class="wrap">
   <h1>تعديل ملف Word</h1>
   <p class="lead">افتح ملف Word وعدّله من جوالك، أو ابدأ مستند جديد، واحفظه Word أو PDF. <strong>ملفك ما يطلع من جهازك.</strong></p>
@@ -72,7 +72,7 @@
     <p>افتح الملف، واضغط "حفظ PDF"، واختر "حفظ كـ PDF" من نافذة الطباعة.</p>
   </article>
 </main>
-<footer class="wrap">احسبها: أدوات عربية مجانية · <a href="privacy.html">الخصوصية</a></footer>
+<footer class="wrap">شيل الليلة: أدوات عربية مجانية · <a href="privacy.html">الخصوصية</a></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
@@ -120,7 +120,7 @@ function toDocx(){const D=window.docx,A=D.AlignmentType;
       else if(t==='div'&&c.querySelector('p,h1,h2,h3,ul,ol,table,div')){out.push(...blocks(c))}
       else out.push(new D.Paragraph({bidirectional:true,alignment:al(c),children:runs(c,{})}))}
     flush();return out}
-  const doc=new D.Document({creator:'احسبها',styles:{default:{document:{run:{font:'Arial',size:24,rightToLeft:true},paragraph:{spacing:{after:120}}}}},
+  const doc=new D.Document({creator:'شيل الليلة',styles:{default:{document:{run:{font:'Arial',size:24,rightToLeft:true},paragraph:{spacing:{after:120}}}}},
     numbering:{config:[{reference:'num',levels:[{level:0,format:D.LevelFormat.DECIMAL,text:'%1.',alignment:A.START}]}]},
     sections:[{properties:{},children:blocks($('paper'))}]});
   return D.Packer.toBlob(doc)}

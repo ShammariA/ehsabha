@@ -3,93 +3,214 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تحويل الملفات مجاناً: JPG و PNG و WEBP و HEIC و PDF | احسبها</title>
-<meta name="description" content="حوّل الصور بين JPG و PNG و WEBP، وصور الآيفون HEIC إلى JPG، وملفات PDF إلى صور، مجاناً ودفعة وحدة. ملفاتك ما تطلع من جهازك.">
+<title>تحويل ملف لأي صيغة مجاناً: صور، PDF، Word، فيديو، صوت | شيل الليلة</title>
+<meta name="description" content="حط أي ملف واختر تحوله لوش: صور JPG وPNG وWEBP وHEIC، PDF إلى صور أو Word، Word إلى PDF، فيديو إلى MP4 أو MP3، وصوت لأي صيغة. مجاناً وملفاتك ما تطلع من جهازك.">
 <link rel="icon" href="icon.png">
 <link rel="canonical" href="https://shammaria.github.io/ehsabha/convert.html">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="tools.css">
 <style>
-.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-bottom:14px}
-.modes button{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);min-height:64px;line-height:1.3}
-.modes button small{display:block;font-weight:400;color:var(--mute);font-size:12px}
-.modes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.modes button[aria-pressed=true] small{color:var(--gold)}
-.modes a{display:grid;place-items:center;text-align:center;border-radius:12px;border:1.5px dashed var(--line);color:var(--ink);text-decoration:none;font-weight:600;min-height:64px;line-height:1.3}
-.modes a small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.big{border-width:2.5px;padding:44px 16px;min-height:200px}
+.big b{font-size:24px}
+.kind{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.kind .pill{background:#14110e;color:var(--gold2);border-radius:20px;padding:3px 14px;font-weight:700;font-size:14px}
+.to{margin-top:14px}
+.to h3{font-size:18px;margin:0 0 10px}
+.fmts{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.fmts button{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);line-height:1.25;min-height:62px;font-size:17px}
+.fmts button small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.fmts button[aria-pressed=true]{background:#14110e;color:#fff;border-color:var(--gold)}
+.fmts button[aria-pressed=true] small{color:var(--gold2)}
+.pbar{height:12px;border-radius:12px;background:var(--line);overflow:hidden;margin-top:12px}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b98f3f,#e7cf93);transition:width .3s}
+.res{margin-top:14px;background:#14110e;color:#f3ede3;border:1px solid var(--gold);border-radius:16px;padding:16px;display:grid;gap:10px}
+.res b{color:var(--gold2);font-size:20px}
+.again{background:transparent;border:1.5px solid #3a332b;color:#f3ede3;width:100%}
+.what{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-top:16px;padding:0;list-style:none}
+.what li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.what b{display:block;font-size:15px}
 </style>
 </head>
 <body>
-<header><div class="wrap bar"><a class="logo" href="./">احسبها</a><a href="./" class="back">كل الأدوات</a></div></header>
+<header><div class="wrap bar"><a class="logo" href="./">شيل الليلة</a><span class="nav"><a href="convert.html" class="back cv">⚡ تحويل ملف</a><a href="./" class="back">كل الأدوات</a></span></div></header>
 <main class="wrap">
-  <h1>تحويل الملفات</h1>
-  <p class="lead">اختر نوع التحويل، وحط ملفاتك دفعة وحدة، وحمّلها مرتبة في ملف مضغوط. <strong>ملفاتك ما تطلع من جهازك.</strong></p>
+  <h1>تحويل ملف</h1>
+  <p class="lead">حط ملفك، واختر تحوله لوش. بس كذا. <strong>ملفاتك ما تطلع من جهازك.</strong></p>
   <div class="tool">
-    <div class="modes" id="modes">
-      <button type="button" data-m="jpg" aria-pressed="true">صور ← JPG<small>أصغر حجم</small></button>
-      <button type="button" data-m="png" aria-pressed="false">صور ← PNG<small>جودة كاملة</small></button>
-      <button type="button" data-m="webp" aria-pressed="false">صور ← WEBP<small>للمواقع</small></button>
-      <button type="button" data-m="heic" aria-pressed="false">آيفون HEIC ← JPG<small>صور الآيفون</small></button>
-      <button type="button" data-m="pdf2img" aria-pressed="false">PDF ← صور<small>كل صفحة صورة</small></button>
-      <a href="img2pdf.html">صور ← PDF<small>ملف واحد</small></a>
-      <a href="word.html">Word ← PDF<small>افتح واحفظ PDF</small></a>
-    </div>
-    <label class="drop" for="file"><div><b id="dropT">🗂️ اختر الملفات</b><br><span id="dropS"></span></div></label>
+    <span class="limit">حتى 100 ملف مرة وحدة · 2 جيجا للملف</span>
+    <label class="drop big" for="file" id="zone"><div><b>📂 حط ملفك هنا</b><br><span>أو اضغط واختر · صور، PDF، Word، فيديو، صوت، نص</span></div></label>
     <input id="file" type="file" multiple hidden>
-    <div class="list" id="list"></div>
-    <button type="button" class="dl" id="go" hidden>⬇️ حوّل وحمّل</button>
+    <div id="step2" hidden>
+      <div class="kind"><span class="pill" id="kname"></span><span class="msg" id="kinfo"></span></div>
+      <div class="list" id="list"></div>
+      <div class="to"><h3>حوّل إلى:</h3><div class="fmts" id="fmts"></div></div>
+      <button type="button" class="dl" id="go">حوّل الحين</button>
+      <div id="run" hidden><div class="pbar"><i id="bar"></i></div><p class="msg" id="pmsg"></p></div>
+      <div id="out"></div>
+    </div>
     <p class="msg" id="msg"></p>
+    <ul class="what">
+      <li><b>🖼️ صور</b>JPG، PNG، WEBP، HEIC، GIF ← JPG، PNG، WEBP، PDF</li>
+      <li><b>📄 PDF</b>← صور JPG أو PNG، Word، نص</li>
+      <li><b>📝 Word</b>← PDF، نص</li>
+      <li><b>🎬 فيديو</b>← MP4، MOV، MKV، WEBM، AVI، GIF، MP3</li>
+      <li><b>🎵 صوت</b>← MP3، WAV، M4A، OGG، FLAC</li>
+      <li><b>🔤 نص</b>TXT ← PDF، Word</li>
+    </ul>
   </div>
   <article>
-    <h2>كيف أحول صور الآيفون HEIC إلى JPG؟</h2>
-    <p>اختر "آيفون HEIC ← JPG"، وحط الصور، واضغط "حوّل وحمّل". تقدر تحول صور كثيرة مرة وحدة، وتنزل لك في ملف مضغوط واحد.</p>
-    <h2>كيف أحول PDF إلى صور؟</h2>
-    <p>اختر "PDF ← صور" وحط الملف. كل صفحة تتحول لصورة JPG واضحة.</p>
-    <h2>كم ملف أقدر أحول مرة وحدة؟</h2>
-    <p>حتى 100 ملف وبحجم إجمالي 500 ميجا في المرة الوحدة.</p>
+    <h2>كيف أحول ملف؟</h2>
+    <p>اضغط "حط ملفك هنا" واختر الملف. الموقع يعرف نوعه تلقائياً ويطلع لك الصيغ اللي تقدر تحول لها. اختر وحدة واضغط "حوّل الحين".</p>
+    <h2>أقدر أحول أكثر من ملف؟</h2>
+    <p>إي، حتى 100 ملف من نفس النوع مرة وحدة، وتنزل لك في ملف مضغوط مرتب.</p>
+    <h2>هل ملفاتي آمنة؟</h2>
+    <p>إي. التحويل كله يصير داخل متصفحك، وما نرفع ملفاتك لأي سيرفر.</p>
   </article>
 </main>
-<footer class="wrap">احسبها: أدوات عربية مجانية · <a href="privacy.html">الخصوصية</a></footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
-<script>
-{
+<footer class="wrap">شيل الليلة: أدوات عربية مجانية · <a href="privacy.html">الخصوصية</a></footer>
+
+<script type="module">
+import { FFmpeg } from './ff-classes.js';
 const $=i=>document.getElementById(i);
-const MAXN=100,MAXMB=500;
+const MAXN=100,MAXF=2*1024*1024*1024;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-const M={jpg:['image/*','أي صورة: PNG، WEBP، GIF، BMP…'],png:['image/*','أي صورة'],webp:['image/*','أي صورة'],heic:['.heic,.heif,image/heic,image/heif','صور HEIC من الآيفون'],pdf2img:['application/pdf,.pdf','ملف PDF أو أكثر']};
-let mode='jpg',files=[];
-function setMode(m){mode=m;files=[];[...$('modes').querySelectorAll('button')].forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));$('file').accept=M[m][0];$('dropS').textContent=`${M[m][1]} · حتى ${MAXN} ملف و ${MAXMB} ميجا`;draw()}
-$('modes').onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)};
-setMode('jpg');
-$('file').onchange=()=>{const add=[...$('file').files];$('file').value='';
-  const all=files.concat(add),tot=all.reduce((a,f)=>a+f.size,0);
-  if(all.length>MAXN){$('msg').textContent=`الحد ${MAXN} ملف في المرة.`;return}
-  if(tot>MAXMB*1024*1024){$('msg').textContent=`الحجم الإجمالي أكبر من ${MAXMB} ميجا.`;return}
-  files=all;draw()};
-function draw(){$('list').innerHTML=files.map((f,i)=>`<div class="it"><div class="pdf">${esc((f.name.split('.').pop()||'').toUpperCase().slice(0,4))}</div><span>${esc(f.name)} · ${Math.max(1,Math.round(f.size/1024))} KB</span><div class="mv"><button type="button" data-x="${i}" aria-label="حذف">×</button></div></div>`).join('');
-  $('go').hidden=!files.length;$('msg').textContent=files.length?`${files.length} ملف`:''}
-$('list').onclick=e=>{const b=e.target.closest('button');if(b){files.splice(+b.dataset.x,1);draw()}};
+const fmtMB=b=>b>=1073741824?(b/1073741824).toFixed(2)+' جيجا':b>=1048576?(b/1048576).toFixed(1)+' ميجا':Math.max(1,Math.round(b/1024))+' KB';
+const ext=n=>(n.split('.').pop()||'').toLowerCase();
 const base=n=>n.replace(/\.[^.]+$/,'');
+const libs={};
+const lib=(k,u)=>libs[k]||(libs[k]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('lib '+k));document.head.append(s)}));
+const L={pdflib:()=>lib('pdflib','https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js'),
+  pdfjs:async()=>{await lib('pdfjs','https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'},
+  zip:()=>lib('zip','https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'),
+  heic:()=>lib('heic','https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js'),
+  mammoth:()=>lib('mammoth','https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js'),
+  h2c:()=>lib('h2c','https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),
+  docx:()=>lib('docx','https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js')};
+
+const KINDS={
+  img:{name:'صورة',ex:['jpg','jpeg','png','webp','gif','bmp','heic','heif','avif','tif','tiff','jfif'],to:[['jpg','JPG','أصغر حجم'],['png','PNG','جودة كاملة'],['webp','WEBP','للمواقع'],['pdf','PDF','كل الصور بملف']]},
+  pdf:{name:'PDF',ex:['pdf'],to:[['jpg','صور JPG','كل صفحة صورة'],['png','صور PNG','أوضح'],['docx','Word','النص'],['txt','نص TXT','']]},
+  docx:{name:'Word',ex:['docx'],to:[['pdf','PDF',''],['txt','نص TXT','']]},
+  txt:{name:'نص',ex:['txt','md','csv'],to:[['pdf','PDF',''],['docx','Word','']]},
+  video:{name:'فيديو',ex:['mp4','mov','mkv','webm','avi','m4v','3gp','flv','wmv','ts','mts','mpeg','mpg'],to:[['mp4','MP4','الأكثر توافق'],['mov','MOV','آيفون'],['mkv','MKV',''],['webm','WEBM',''],['avi','AVI',''],['gif','GIF','متحركة'],['mp3','MP3','الصوت بس'],['m4a','M4A','صوت'],['wav','WAV','صوت']]},
+  audio:{name:'صوت',ex:['mp3','wav','m4a','aac','ogg','oga','opus','flac','wma','amr'],to:[['mp3','MP3','الأشهر'],['wav','WAV','بدون ضغط'],['m4a','M4A','آيفون'],['ogg','OGG',''],['flac','FLAC','جودة كاملة']]}};
+const kindOf=f=>{const e=ext(f.name);for(const k in KINDS)if(KINDS[k].ex.includes(e))return k;
+  if(/^image\//.test(f.type))return'img';if(/^video\//.test(f.type))return'video';if(/^audio\//.test(f.type))return'audio';if(f.type==='application/pdf')return'pdf';if(/^text\//.test(f.type))return'txt';return null};
+
+let files=[],kind=null,target=null;
+function take(list){const add=[...list];if(!add.length)return;$('msg').textContent='';
+  const all=files.concat(add);if(all.length>MAXN){$('msg').textContent=`الحد ${MAXN} ملف مرة وحدة.`;return}
+  if(add.some(f=>f.size>MAXF)){$('msg').textContent='فيه ملف أكبر من 2 جيجا.';return}
+  const ks=new Set(all.map(kindOf));if(ks.has(null)){$('msg').textContent='نوع الملف هذا للحين ما ندعمه. جرب صور، PDF، Word، فيديو، صوت، أو نص.';return}
+  if(ks.size>1){$('msg').textContent='حط ملفات من نوع واحد بس كل مرة (مثلاً كلها صور).';return}
+  files=all;const k=[...ks][0];if(k!==kind){kind=k;target=null}draw()}
+$('file').onchange=()=>{take($('file').files);$('file').value=''};
+const zone=$('zone');['dragover','dragenter'].forEach(e=>zone.addEventListener(e,ev=>{ev.preventDefault();zone.style.background='var(--card)'}));
+zone.addEventListener('dragleave',()=>zone.style.background='');zone.addEventListener('drop',ev=>{ev.preventDefault();zone.style.background='';take(ev.dataTransfer.files)});
+function draw(){
+  $('step2').hidden=!files.length;if(!files.length){kind=null;return}
+  const K=KINDS[kind];$('kname').textContent=K.name;$('kinfo').textContent=`${files.length} ملف · ${fmtMB(files.reduce((a,f)=>a+f.size,0))}`;
+  $('list').innerHTML=files.map((f,i)=>`<div class="it"><div class="pdf">${esc(ext(f.name).toUpperCase().slice(0,4))}</div><span>${esc(f.name)} · ${fmtMB(f.size)}</span><div class="mv"><button type="button" data-x="${i}" aria-label="حذف">×</button></div></div>`).join('');
+  const opts=K.to.filter(t=>!(t[0]===ext(files[0].name)&&files.every(f=>ext(f.name)===t[0])));
+  if(!target||!opts.find(t=>t[0]===target))target=opts[0][0];
+  $('fmts').innerHTML=opts.map(t=>`<button type="button" data-t="${t[0]}" aria-pressed="${t[0]===target}">${t[1]}${t[2]?`<small>${t[2]}</small>`:''}</button>`).join('');
+  $('go').textContent=`حوّل إلى ${opts.find(t=>t[0]===target)[1]}`;$('out').innerHTML=''}
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;files.splice(+b.dataset.x,1);draw()};
+$('fmts').onclick=e=>{const b=e.target.closest('button');if(!b)return;target=b.dataset.t;draw()};
+
+const prog=(p,t)=>{$('bar').style.width=Math.round(p*100)+'%';if(t)$('pmsg').textContent=t};
 const toBlob=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));
-async function imgTo(f,type,ext){const bmp=await createImageBitmap(f,{imageOrientation:'from-image'});const c=document.createElement('canvas');c.width=bmp.width;c.height=bmp.height;const g=c.getContext('2d');
-  if(type==='image/jpeg'){g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height)}g.drawImage(bmp,0,0);return[[base(f.name)+'.'+ext,await toBlob(c,type,.92)]]}
-async function heic(f){if(!window.heic2any)throw new Error('lib');let r=await heic2any({blob:f,toType:'image/jpeg',quality:.92});r=Array.isArray(r)?r:[r];return r.map((b,i)=>[base(f.name)+(r.length>1?`-${i+1}`:'')+'.jpg',b])}
-async function pdf2img(f){if(!window.pdfjsLib)throw new Error('lib');const d=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise,out=[];
-  for(let i=1;i<=d.numPages;i++){$('msg').textContent=`${f.name}: صفحة ${i} من ${d.numPages}`;const p=await d.getPage(i),vp=p.getViewport({scale:2});const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
-    await p.render({canvasContext:g,viewport:vp}).promise;out.push([`${base(f.name)}-page-${String(i).padStart(2,'0')}.jpg`,await toBlob(c,'image/jpeg',.9)])}return out}
+
+// ---------- images ----------
+async function decode(f){if(['heic','heif'].includes(ext(f.name))||/heic|heif/.test(f.type)){await L.heic();let b=await heic2any({blob:f,toType:'image/png'});f=Array.isArray(b)?b[0]:b}
+  const bmp=await createImageBitmap(f,{imageOrientation:'from-image'});const c=document.createElement('canvas');c.width=bmp.width;c.height=bmp.height;c.getContext('2d').drawImage(bmp,0,0);return c}
+async function imgTo(f,t){const c=await decode(f);if(t==='jpg'){const n=document.createElement('canvas');n.width=c.width;n.height=c.height;const g=n.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,n.width,n.height);g.drawImage(c,0,0);return[[base(f.name)+'.jpg',await toBlob(n,'image/jpeg',.92)]]}
+  return[[base(f.name)+'.'+t,await toBlob(c,t==='png'?'image/png':'image/webp',.92)]]}
+async function imgsToPdf(list){await L.pdflib();const doc=await PDFLib.PDFDocument.create();
+  for(const [i,f] of list.entries()){prog(i/list.length,`صورة ${i+1} من ${list.length}`);const c=await decode(f),sc=Math.min(1,2200/Math.max(c.width,c.height));
+    const n=document.createElement('canvas');n.width=Math.round(c.width*sc);n.height=Math.round(c.height*sc);const g=n.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,n.width,n.height);g.drawImage(c,0,0,n.width,n.height);
+    const im=await doc.embedJpg(new Uint8Array(await (await toBlob(n,'image/jpeg',.85)).arrayBuffer()));const W=595.28,H=841.89,m=24,s=Math.min((W-2*m)/n.width,(H-2*m)/n.height);
+    doc.addPage([W,H]).drawImage(im,{x:(W-n.width*s)/2,y:(H-n.height*s)/2,width:n.width*s,height:n.height*s})}
+  return[[(list.length>1?'images':base(list[0].name))+'.pdf',new Blob([await doc.save()],{type:'application/pdf'})]]}
+
+// ---------- PDF ----------
+async function pdfDoc(f){await L.pdfjs();return pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise}
+async function pdfToImgs(f,t){const d=await pdfDoc(f),out=[];for(let i=1;i<=d.numPages;i++){prog((i-1)/d.numPages,`${f.name}: صفحة ${i} من ${d.numPages}`);
+  const p=await d.getPage(i),vp=p.getViewport({scale:2});const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
+  await p.render({canvasContext:g,viewport:vp}).promise;out.push([`${base(f.name)}-${String(i).padStart(2,'0')}.${t}`,await toBlob(c,t==='png'?'image/png':'image/jpeg',.92)])}return out}
+async function pdfText(f){const d=await pdfDoc(f),pages=[];for(let i=1;i<=d.numPages;i++){prog((i-1)/d.numPages,`قراءة صفحة ${i} من ${d.numPages}`);
+  const tc=await(await d.getPage(i)).getTextContent(),rows=new Map();for(const it of tc.items){if(!it.str)continue;const y=Math.round(it.transform[5]/3)*3;if(!rows.has(y))rows.set(y,[]);rows.get(y).push(it)}
+  const lines=[...rows.entries()].sort((a,b)=>b[0]-a[0]).map(([,its])=>its.sort((a,b)=>b.transform[4]-a.transform[4]).map(x=>x.str).join(' ').replace(/\s+/g,' ').trim()).filter(Boolean);pages.push(lines)}return pages}
+
+// ---------- text / docx ----------
+async function docxHtml(f){await L.mammoth();const r=await mammoth.convertToHtml({arrayBuffer:await f.arrayBuffer()},{convertImage:mammoth.images.imgElement(i=>i.read('base64').then(b=>({src:`data:${i.contentType};base64,${b}`})))});return r.value}
+async function docxText(f){await L.mammoth();return(await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()})).value}
+const txtHtml=s=>s.split(/\r?\n/).map(l=>`<p>${esc(l)||'&nbsp;'}</p>`).join('');
+async function htmlToPdf(html,name){await Promise.all([L.h2c(),L.pdflib()]);
+  const PW=794,PH=1123,PAD=64,box=document.createElement('div');box.dir='rtl';
+  box.style.cssText=`position:fixed;left:-10000px;top:0;width:${PW}px;padding:${PAD}px;background:#fff;color:#111;font:16px/1.8 Arial,"Noto Naskh Arabic",sans-serif;text-align:right`;
+  box.innerHTML=html;box.querySelectorAll('img').forEach(i=>i.style.maxWidth='100%');box.querySelectorAll('table').forEach(t=>{t.style.borderCollapse='collapse';t.querySelectorAll('td,th').forEach(c=>{c.style.border='1px solid #999';c.style.padding='4px 6px'})});
+  document.body.append(box);await new Promise(r=>setTimeout(r,60));
+  const total=box.scrollHeight,inner=PH-2*PAD,breaks=[0];let start=0;const blocks=[...box.querySelectorAll(':scope > *')].map(e=>[e.offsetTop,e.offsetTop+e.offsetHeight]);
+  while(start+PH<total){let cut=start+PH-PAD;for(const [t,b] of blocks){if(b>cut&&t>start+PAD&&t<cut){cut=t;break}}if(cut<=start+PAD)cut=start+inner;breaks.push(cut);start=cut}
+  const canvas=await html2canvas(box,{scale:2,backgroundColor:'#fff',useCORS:true});box.remove();
+  const doc=await PDFLib.PDFDocument.create();
+  for(let i=0;i<breaks.length;i++){prog(i/breaks.length,`صفحة ${i+1} من ${breaks.length}`);const y0=breaks[i],y1=i+1<breaks.length?breaks[i+1]:total;
+    const c=document.createElement('canvas');c.width=PW*2;c.height=PH*2;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
+    const top=i===0?0:PAD;g.drawImage(canvas,0,y0*2,PW*2,(y1-y0)*2,0,top*2,PW*2,(y1-y0)*2);
+    const im=await doc.embedJpg(new Uint8Array(await (await toBlob(c,'image/jpeg',.9)).arrayBuffer()));doc.addPage([595.28,841.89]).drawImage(im,{x:0,y:0,width:595.28,height:841.89})}
+  return[[name+'.pdf',new Blob([await doc.save()],{type:'application/pdf'})]]}
+async function linesToDocx(pages,name){await L.docx();const D=window.docx,ch=[];
+  pages.forEach((lines,pi)=>{lines.forEach((l,li)=>ch.push(new D.Paragraph({bidirectional:true,alignment:D.AlignmentType.RIGHT,pageBreakBefore:pi>0&&li===0,children:[new D.TextRun({text:l,rightToLeft:true,font:'Arial'})]})))});
+  if(!ch.length)ch.push(new D.Paragraph(''));
+  const doc=new D.Document({styles:{default:{document:{run:{font:'Arial',size:24}}}},sections:[{children:ch}]});return[[name+'.docx',await D.Packer.toBlob(doc)]]}
+const txtBlob=(s,n)=>[[n+'.txt',new Blob(['\ufeff'+s],{type:'text/plain;charset=utf-8'})]];
+
+// ---------- video / audio ----------
+let ff=null;
+async function ffLoad(){if(ff)return ff;prog(0,'جاري تحميل محرك الفيديو… (أول مرة بس، تقريباً 30 ميجا)');const C='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/esm';
+  const bu=async(u,t)=>URL.createObjectURL(new Blob([await(await fetch(u)).arrayBuffer()],{type:t}));
+  const f=new FFmpeg();f.on('progress',({progress})=>{if(progress>=0&&progress<=1)prog(progress,`جاري التحويل… ${Math.round(progress*100)}%`)});
+  await f.load({coreURL:await bu(C+'/ffmpeg-core.js','text/javascript'),wasmURL:await bu(C+'/ffmpeg-core.wasm','application/wasm')});return ff=f}
+const AV={mp4:['video/mp4',['-c:v','libx264','-preset','veryfast','-crf','23','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-movflags','+faststart']],
+  mov:['video/quicktime',['-c:v','libx264','-preset','veryfast','-crf','23','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k']],
+  mkv:['video/x-matroska',['-c:v','libx264','-preset','veryfast','-crf','23','-c:a','aac','-b:a','160k']],
+  webm:['video/webm',['-c:v','libvpx','-b:v','1500k','-deadline','realtime','-cpu-used','8','-c:a','libvorbis']],
+  avi:['video/x-msvideo',['-c:v','mpeg4','-q:v','4','-c:a','libmp3lame','-b:a','192k']],
+  gif:['image/gif',['-vf','fps=12,scale=480:-1:flags=lanczos,split[a][b];[a]palettegen[p];[b][p]paletteuse','-loop','0','-an']],
+  mp3:['audio/mpeg',['-vn','-c:a','libmp3lame','-b:a','192k']],m4a:['audio/mp4',['-vn','-c:a','aac','-b:a','192k']],
+  wav:['audio/wav',['-vn','-c:a','pcm_s16le']],ogg:['audio/ogg',['-vn','-c:a','libvorbis','-q:a','5']],flac:['audio/flac',['-vn','-c:a','flac']]};
+async function avTo(f,t){const x=await ffLoad();try{await x.unmount('/in')}catch(e){}try{await x.deleteDir('/in')}catch(e){}
+  await x.createDir('/in');await x.mount('WORKERFS',{files:[f]},'/in');const IN='/in/'+f.name,OUT='out.'+t;let code=1;
+  if(['mp4','mov','mkv'].includes(t)&&kind==='video'){prog(0,'نجرب تحويل سريع بدون فقد جودة…');code=await x.exec(['-i',IN,'-c','copy','-map','0',OUT]);if(code!==0){try{await x.deleteFile(OUT)}catch(e){}}}
+  if(code!==0)code=await x.exec(['-i',IN,...AV[t][1],OUT]);if(code!==0)throw new Error('ffmpeg '+code);
+  const data=await x.readFile(OUT);try{await x.deleteFile(OUT);await x.unmount('/in');await x.deleteDir('/in')}catch(e){}
+  return[[base(f.name)+'.'+t,new Blob([data.buffer],{type:AV[t][0]})]]}
+
+// ---------- run ----------
+async function convertOne(f){const t=target;
+  if(kind==='img')return imgTo(f,t);
+  if(kind==='pdf'){if(t==='jpg'||t==='png')return pdfToImgs(f,t);const pages=await pdfText(f);
+    if(!pages.flat().length)throw new Error('empty');return t==='txt'?txtBlob(pages.map(p=>p.join('\n')).join('\n\n'),base(f.name)):linesToDocx(pages,base(f.name))}
+  if(kind==='docx')return t==='txt'?txtBlob(await docxText(f),base(f.name)):htmlToPdf(await docxHtml(f),base(f.name));
+  if(kind==='txt'){const s=await f.text();return t==='pdf'?htmlToPdf(txtHtml(s),base(f.name)):linesToDocx([s.split(/\r?\n/)],base(f.name))}
+  return avTo(f,t)}
 function save(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();a.remove()}
-$('go').onclick=async()=>{$('go').disabled=true;const res=[];let bad=0;
-  for(const [i,f] of files.entries()){$('msg').textContent=`جاري التحويل ${i+1} من ${files.length}…`;
-    try{res.push(...(mode==='heic'?await heic(f):mode==='pdf2img'?await pdf2img(f):await imgTo(f,{jpg:'image/jpeg',png:'image/png',webp:'image/webp'}[mode],mode)))}catch(e){console.error(e);bad++}}
-  if(!res.length){$('msg').textContent='ما قدرنا نحول الملفات. تأكد من نوعها، أو حدّث الصفحة.';$('go').disabled=false;return}
-  if(res.length===1)save(res[0][1],res[0][0]);
-  else if(window.JSZip){const z=new JSZip();const seen={};res.forEach(([n,b])=>{let k=n,j=1;while(seen[k])k=base(n)+`-${++j}.`+n.split('.').pop();seen[k]=1;z.file(k,b)});save(await z.generateAsync({type:'blob'}),'converted.zip')}
-  else res.forEach(([n,b])=>save(b,n));
-  $('msg').textContent=`✅ تم تحويل ${res.length} ملف${bad?` · ${bad} ما تحولت`:''}`;$('go').disabled=false};
-}
+$('go').onclick=async()=>{if(!files.length)return;$('go').disabled=true;$('run').hidden=false;$('out').innerHTML='';prog(0,'جاري التحويل…');
+  const t0=performance.now(),res=[];let bad=0,empty=0;
+  try{
+    if(kind==='img'&&target==='pdf')res.push(...await imgsToPdf(files));
+    else for(const [i,f] of files.entries()){if(files.length>1)$('pmsg').textContent=`ملف ${i+1} من ${files.length}`;
+      try{res.push(...await convertOne(f))}catch(e){console.error(e);if(e.message==='empty')empty++;else bad++}}
+  }catch(e){console.error(e);bad++}
+  prog(1);
+  if(!res.length){$('pmsg').textContent=empty?'الـ PDF هذا صور بس وما فيه نص ينقرى. جرب "صور JPG".':'ما قدرنا نحول الملف. تأكد من النت، أو جرب ملف ثاني.';$('go').disabled=false;return}
+  let blob,name;if(res.length===1)[name,blob]=res[0];else{await L.zip();const z=new JSZip(),seen={};res.forEach(([n,b])=>{let k=n,j=1;while(seen[k])k=base(n)+`-${++j}.`+ext(n);seen[k]=1;z.file(k,b)});blob=await z.generateAsync({type:'blob'});name=`converted-${target}.zip`}
+  const sec=Math.round((performance.now()-t0)/1000);
+  $('pmsg').textContent='✅ خلص';
+  $('out').innerHTML=`<div class="res"><div>تم التحويل: <b>${res.length>1?res.length+' ملف':esc(name)}</b></div><div class="msg" style="color:#cfc6b8">${fmtMB(blob.size)} · ${sec} ث${bad?` · ${bad} ما تحولت`:''}${empty?` · ${empty} بدون نص`:''}</div><button type="button" class="dl" id="save" style="margin:0">⬇️ حمّل ${res.length>1?'ZIP':esc(ext(name).toUpperCase())}</button><button type="button" class="again" id="again">حوّل ملف ثاني</button></div>`;
+  $('save').onclick=()=>save(blob,name);$('again').onclick=()=>{files=[];kind=null;target=null;$('run').hidden=true;draw();window.scrollTo({top:0,behavior:'smooth'})};
+  $('go').disabled=false};
 </script>
 </body>
 </html>
