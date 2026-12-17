@@ -75,7 +75,7 @@
 <footer class="wrap">احسبها: أدوات عربية مجانية · <a href="privacy.html">الخصوصية</a></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/html-docx-js@0.3.1/dist/html-docx.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -94,10 +94,39 @@ $('blk').onchange=e=>{document.execCommand('formatBlock',false,e.target.value);e
 $('fs').onchange=e=>{if(e.target.value)document.execCommand('fontSize',false,e.target.value);e.target.value='';$('paper').focus()};
 function docHtml(){return `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>body{font-family:'Times New Roman',serif;font-size:14pt;direction:rtl;text-align:right}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px}</style></head><body dir="rtl">${$('paper').innerHTML}</body></html>`}
 function save(blob,n){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=n;document.body.append(a);a.click();a.remove()}
-$('saveDocx').onclick=()=>{try{
-    const blob=window.htmlDocx?htmlDocx.asBlob(docHtml()):new Blob(['\ufeff'+docHtml()],{type:'application/msword'});
-    save(blob,name+(window.htmlDocx?'-edited.docx':'-edited.doc'));$('msg2').textContent='✅ انحفظ الملف';
-  }catch(e){console.error(e);save(new Blob(['\ufeff'+docHtml()],{type:'application/msword'}),name+'-edited.doc');$('msg2').textContent='✅ انحفظ الملف بصيغة .doc'}};
+function toDocx(){const D=window.docx,A=D.AlignmentType;
+  const SZ={1:16,2:20,3:24,4:28,5:36,6:48,7:64};
+  const al=el=>{const t=(el.style&&el.style.textAlign)||el.getAttribute&&el.getAttribute('align')||'';return t==='center'?A.CENTER:t==='left'?A.LEFT:t==='justify'?A.JUSTIFIED:A.RIGHT};
+  function runs(n,f){const out=[];for(const c of n.childNodes){
+    if(c.nodeType===3){if(c.textContent)out.push(new D.TextRun({text:c.textContent,bold:f.b,italics:f.i,underline:f.u?{}:undefined,size:f.s,rightToLeft:true,font:'Arial'}));continue}
+    if(c.nodeType!==1)continue;const t=c.tagName.toLowerCase(),g={...f};
+    if(t==='br'){out.push(new D.TextRun({break:1}));continue}
+    if(t==='img'&&/^data:image\/(png|jpe?g|gif|bmp)/.test(c.src)){try{const bin=atob(c.src.split(',')[1]),u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);
+      const w=Math.min(600,c.naturalWidth||400),h=Math.round(w*((c.naturalHeight||300)/(c.naturalWidth||400)));out.push(new D.ImageRun({data:u,transformation:{width:w,height:h}}))}catch(e){}continue}
+    if(t==='b'||t==='strong'||/bold|[6-9]00/.test(c.style.fontWeight))g.b=true;
+    if(t==='i'||t==='em'||c.style.fontStyle==='italic')g.i=true;
+    if(t==='u'||/underline/.test(c.style.textDecoration))g.u=true;
+    if(t==='font'&&c.getAttribute('size'))g.s=SZ[c.getAttribute('size')];
+    out.push(...runs(c,g))}return out}
+  function blocks(root){const out=[];let loose=[];
+    const flush=()=>{if(loose.length){out.push(new D.Paragraph({bidirectional:true,alignment:A.RIGHT,children:loose}));loose=[]}};
+    for(const c of root.childNodes){
+      if(c.nodeType===3||(c.nodeType===1&&/^(b|strong|i|em|u|span|font|a|br|img)$/i.test(c.tagName))){const w=document.createElement('span');w.append(c.cloneNode(true));loose.push(...runs(w,{}));continue}
+      if(c.nodeType!==1)continue;flush();const t=c.tagName.toLowerCase();
+      if(/^h[1-6]$/.test(t)){out.push(new D.Paragraph({bidirectional:true,alignment:al(c),heading:D.HeadingLevel['HEADING_'+Math.min(3,+t[1])],children:runs(c,{})}))}
+      else if(t==='ul'||t==='ol'){for(const li of c.children)out.push(new D.Paragraph({bidirectional:true,alignment:al(li),children:runs(li,{}),...(t==='ul'?{bullet:{level:0}}:{numbering:{reference:'num',level:0}})}))}
+      else if(t==='table'){const rows=[...c.rows].map(r=>new D.TableRow({children:[...r.cells].map(td=>new D.TableCell({children:(()=>{const b=blocks(td);return b.length?b:[new D.Paragraph('')]})()}))}));
+        if(rows.length)out.push(new D.Table({rows,visuallyRightToLeft:true,width:{size:100,type:D.WidthType.PERCENTAGE}}))}
+      else if(t==='div'&&c.querySelector('p,h1,h2,h3,ul,ol,table,div')){out.push(...blocks(c))}
+      else out.push(new D.Paragraph({bidirectional:true,alignment:al(c),children:runs(c,{})}))}
+    flush();return out}
+  const doc=new D.Document({creator:'احسبها',styles:{default:{document:{run:{font:'Arial',size:24,rightToLeft:true},paragraph:{spacing:{after:120}}}}},
+    numbering:{config:[{reference:'num',levels:[{level:0,format:D.LevelFormat.DECIMAL,text:'%1.',alignment:A.START}]}]},
+    sections:[{properties:{},children:blocks($('paper'))}]});
+  return D.Packer.toBlob(doc)}
+$('saveDocx').onclick=async()=>{
+  try{if(!window.docx)throw new Error('lib');save(await toDocx(),name+'-edited.docx');$('msg2').textContent='✅ انحفظ ملف Word'}
+  catch(e){console.error(e);save(new Blob(['\ufeff'+docHtml()],{type:'application/msword'}),name+'-edited.doc');$('msg2').textContent='✅ انحفظ الملف بصيغة .doc'}};
 $('savePdf').onclick=()=>{$('msg2').textContent='اختر "حفظ كـ PDF" من نافذة الطباعة.';try{window.print()}catch(e){$('msg2').textContent='المتصفح ما سمح بالطباعة.'}};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('paper').innerText);$('msg2').textContent='✅ انسخ النص'}catch(e){}};
 }
