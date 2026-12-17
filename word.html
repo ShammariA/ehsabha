@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تعديل ملف Word أونلاين من الجوال مجاناً | احسبها</title>
+<meta name="description" content="افتح ملف Word وعدّله من الجوال أو الكمبيوتر مجاناً بدون برامج: كتابة عربي، خط عريض، عناوين، قوائم، وحفظ كملف Word أو PDF. ملفك ما يطلع من جهازك.">
+<link rel="icon" href="icon.png">
+<link rel="canonical" href="https://shammaria.github.io/ehsabha/word.html">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="tools.css">
+<style>
+.bar2{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:0;z-index:5;background:var(--card);padding:8px 0;border-bottom:1px solid var(--line)}
+.bar2 button,.bar2 select{min-height:40px;font-size:15px;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);padding:0 10px;width:auto}
+.bar2 .sep{width:1px;background:var(--line);margin:0 2px}
+.paper{background:#fff;color:#111;max-width:794px;margin:14px auto 0;min-height:60vh;padding:56px 60px;box-shadow:0 6px 30px rgba(0,0,0,.18);border-radius:4px;font:16px/1.8 "Noto Naskh Arabic","Times New Roman",serif;outline:none;overflow-wrap:anywhere}
+@media(max-width:600px){.paper{padding:28px 20px}}
+.paper table{border-collapse:collapse}.paper td,.paper th{border:1px solid #999;padding:4px 8px}
+.paper img{max-width:100%}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px;margin-top:14px}
+.acts button{min-height:48px}
+.gold{background:var(--gold);color:#1b120c}
+.plain{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
+@media print{body *{visibility:hidden}.paper,.paper *{visibility:visible}.paper{position:absolute;inset:0;box-shadow:none;margin:0;padding:0;max-width:none}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header><div class="wrap bar"><a class="logo" href="./">احسبها</a><a href="./" class="back">كل الأدوات</a></div></header>
+<main class="wrap">
+  <h1>تعديل ملف Word</h1>
+  <p class="lead">افتح ملف Word وعدّله من جوالك، أو ابدأ مستند جديد، واحفظه Word أو PDF. <strong>ملفك ما يطلع من جهازك.</strong></p>
+  <div class="tool">
+    <div class="acts">
+      <label class="drop" for="file" style="padding:14px"><div><b>📂 افتح ملف Word</b><br><span>.docx · حتى 50 ميجا</span></div></label>
+      <button type="button" class="plain" id="new">📝 مستند جديد</button>
+    </div>
+    <input id="file" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+    <p class="msg" id="msg"></p>
+    <div id="ed" hidden>
+      <div class="bar2" role="toolbar" aria-label="أدوات التنسيق">
+        <select id="blk" aria-label="نوع الفقرة"><option value="p">نص عادي</option><option value="h1">عنوان كبير</option><option value="h2">عنوان</option><option value="h3">عنوان صغير</option></select>
+        <button type="button" data-c="bold" title="عريض"><b>ع</b></button>
+        <button type="button" data-c="italic" title="مائل"><i>م</i></button>
+        <button type="button" data-c="underline" title="تحته خط"><u>خ</u></button>
+        <span class="sep"></span>
+        <button type="button" data-c="insertUnorderedList" title="قائمة نقاط">• قائمة</button>
+        <button type="button" data-c="insertOrderedList" title="قائمة أرقام">1. قائمة</button>
+        <span class="sep"></span>
+        <button type="button" data-c="justifyRight" title="يمين">⇥</button>
+        <button type="button" data-c="justifyCenter" title="وسط">≡</button>
+        <button type="button" data-c="justifyLeft" title="يسار">⇤</button>
+        <span class="sep"></span>
+        <select id="fs" aria-label="حجم الخط"><option value="">حجم الخط</option><option value="2">صغير</option><option value="3">عادي</option><option value="5">كبير</option><option value="6">كبير جداً</option></select>
+        <button type="button" data-c="undo" title="تراجع">↶</button>
+        <button type="button" data-c="redo" title="إعادة">↷</button>
+      </div>
+      <div class="paper" id="paper" contenteditable="true" dir="rtl" spellcheck="true"></div>
+      <div class="acts">
+        <button type="button" class="dl" id="saveDocx" style="margin:0">⬇️ حفظ Word</button>
+        <button type="button" class="gold" id="savePdf">📄 حفظ PDF</button>
+        <button type="button" class="plain" id="copy">📋 نسخ النص</button>
+      </div>
+      <p class="msg" id="msg2"></p>
+    </div>
+  </div>
+  <p class="small">الأداة تحافظ على النص والعناوين والقوائم والجداول والصور. التنسيق المعقد جداً (مثل مربعات النص والرسومات) ممكن يتغير.</p>
+  <article>
+    <h2>كيف أعدل ملف Word من الجوال؟</h2>
+    <p>اضغط "افتح ملف Word" واختر الملف. يطلع لك المستند، تعدل عليه مثل ما تبي، وبعدين اضغط "حفظ Word" أو "حفظ PDF".</p>
+    <h2>كيف أحول Word إلى PDF؟</h2>
+    <p>افتح الملف، واضغط "حفظ PDF"، واختر "حفظ كـ PDF" من نافذة الطباعة.</p>
+  </article>
+</main>
+<footer class="wrap">احسبها: أدوات عربية مجانية · <a href="privacy.html">الخصوصية</a></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html-docx-js@0.3.1/dist/html-docx.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+let name='document';
+const open=html=>{$('paper').innerHTML=window.DOMPurify?DOMPurify.sanitize(html,{FORBID_TAGS:['script','style','iframe','form','input']}):html;$('ed').hidden=false;$('paper').focus();$('ed').scrollIntoView({behavior:'smooth'})};
+$('new').onclick=()=>{name='document';open('<h1>عنوان المستند</h1><p>ابدأ الكتابة هنا…</p>')};
+$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;
+  if(f.size>50*1024*1024){$('msg').textContent='الملف أكبر من 50 ميجا.';return}
+  if(!/\.docx$/i.test(f.name)){$('msg').textContent='الأداة تفتح ملفات .docx بس. لو ملفك .doc قديم، احفظه docx من Word أول.';return}
+  if(!window.mammoth){$('msg').textContent='ما انحملت الأداة، تأكد من النت وحدّث الصفحة.';return}
+  $('msg').textContent='جاري فتح الملف…';name=f.name.replace(/\.docx$/i,'');
+  try{const r=await mammoth.convertToHtml({arrayBuffer:await f.arrayBuffer()},{convertImage:mammoth.images.imgElement(i=>i.read('base64').then(b=>({src:`data:${i.contentType};base64,${b}`})))});
+    open(r.value||'<p></p>');$('msg').textContent=`✅ انفتح: ${f.name}`}catch(e){console.error(e);$('msg').textContent='ما قدرنا نفتح الملف. ممكن يكون تالف أو محمي.'}};
+document.querySelector('.bar2').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.execCommand(b.dataset.c);$('paper').focus()};
+$('blk').onchange=e=>{document.execCommand('formatBlock',false,e.target.value);e.target.value='p';$('paper').focus()};
+$('fs').onchange=e=>{if(e.target.value)document.execCommand('fontSize',false,e.target.value);e.target.value='';$('paper').focus()};
+function docHtml(){return `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>body{font-family:'Times New Roman',serif;font-size:14pt;direction:rtl;text-align:right}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px}</style></head><body dir="rtl">${$('paper').innerHTML}</body></html>`}
+function save(blob,n){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=n;document.body.append(a);a.click();a.remove()}
+$('saveDocx').onclick=()=>{try{
+    const blob=window.htmlDocx?htmlDocx.asBlob(docHtml()):new Blob(['\ufeff'+docHtml()],{type:'application/msword'});
+    save(blob,name+(window.htmlDocx?'-edited.docx':'-edited.doc'));$('msg2').textContent='✅ انحفظ الملف';
+  }catch(e){console.error(e);save(new Blob(['\ufeff'+docHtml()],{type:'application/msword'}),name+'-edited.doc');$('msg2').textContent='✅ انحفظ الملف بصيغة .doc'}};
+$('savePdf').onclick=()=>{$('msg2').textContent='اختر "حفظ كـ PDF" من نافذة الطباعة.';try{window.print()}catch(e){$('msg2').textContent='المتصفح ما سمح بالطباعة.'}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('paper').innerText);$('msg2').textContent='✅ انسخ النص'}catch(e){}};
+}
+</script>
+</body>
+</html>

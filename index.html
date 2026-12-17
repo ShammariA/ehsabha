@@ -4,32 +4,66 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>احسبها | أدوات عربية مجانية للصور والملفات والمعاملات</title>
-<meta name="description" content="أدوات عربية مجانية للمعاملات: صورة البطاقة المدنية والهوية لدول الخليج، تصغير حجم الصور، تحويل الصور إلى PDF، دمج وضغط ملفات PDF. ملفاتك ما تطلع من جهازك.">
+<meta name="description" content="أدوات عربية مجانية للمعاملات: صورة البطاقة المدنية والجواز والرخصة لدول الخليج، تصغير الصور، تعديل Word، تحويل الصور إلى PDF، دمج وضغط PDF، وتحويل HEIC. ملفاتك ما تطلع من جهازك.">
 <link rel="icon" href="icon.png">
 <link rel="canonical" href="https://shammaria.github.io/ehsabha/">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+.hero{background:#14110e;color:#f3ede3;border-bottom:1px solid #2e2923;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:36px 40px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1{color:#fff;margin:0 0 10px}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero p{color:#cfc6b8;margin:0 0 18px;max-width:46ch}
+.go{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:14px;background:linear-gradient(180deg,#d8b66a,#b98f3f);color:#14110e;font-weight:700;text-decoration:none}
+.trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0;list-style:none}
+.trust li{font-size:13px;border:1px solid #3a332b;border-radius:20px;padding:3px 12px;color:#e7cf93}
+.card-art{position:relative;aspect-ratio:1.58;max-width:420px;justify-self:center;width:100%;border-radius:18px;background:linear-gradient(135deg,#2a241d,#16120e);border:1px solid var(--gold);box-shadow:0 18px 50px rgba(0,0,0,.5);padding:18px;display:grid;grid-template-columns:34% 1fr;gap:16px}
+.card-art .ph{border-radius:8px;background:#3d8fe0;position:relative;overflow:hidden}
+.card-art .ph::before{content:"";position:absolute;left:50%;top:18%;width:46%;aspect-ratio:1;border-radius:50%;background:#e9c9a4;transform:translateX(-50%)}
+.card-art .ph::after{content:"";position:absolute;left:50%;bottom:-8%;width:92%;height:42%;border-radius:50% 50% 0 0;background:#f3f0ea;transform:translateX(-50%)}
+.card-art .ln{display:grid;align-content:center;gap:10px}
+.card-art .ln i{display:block;height:9px;border-radius:6px;background:#4a4037}
+.card-art .ln i:first-child{background:var(--gold);width:70%}
+.card-art .ln i:nth-child(3){width:80%}.card-art .ln i:nth-child(4){width:55%}
+.card-art .tag{position:absolute;bottom:-14px;left:16px;background:var(--gold2);color:#14110e;font-weight:700;font-size:13px;border-radius:20px;padding:4px 12px}
+.sec{display:flex;align-items:baseline;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.sec small{color:var(--mute);font-size:14px}
+</style>
 </head>
 <body>
-<header><div class="wrap bar"><a class="logo" href="./">احسبها</a></div></header>
-<main class="wrap">
-  <h1>جهّز صورك وملفاتك للمعاملات</h1>
-  <p class="lead">أدوات عربية مجانية تشتغل على الجوال بدون تسجيل، وملفاتك ما تطلع من جهازك.</p>
-  <h2>📸 الصور</h2>
-  <div class="cards">
-    <a href="photo.html"><b>صورة الهوية والبطاقة المدنية</b><span>الكويت والسعودية والإمارات وقطر والبحرين وعُمان</span></a>
-    <a href="compress.html"><b>تصغير حجم الصورة</b><span>إلى 100 أو 200 KB أو أي حجم</span></a>
+<header><div class="wrap bar"><a class="logo" href="./">احسبها</a><a class="back" href="#tools">كل الأدوات</a></div></header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>جهّز صورك وملفاتك<br><em>للمعاملات</em> بثواني</h1>
+      <p>صورة البطاقة المدنية والجواز والرخصة لكل دول الخليج، وتعديل Word، وتحويل وضغط PDF. كله مجاني وبالعربي.</p>
+      <a class="go" href="photo.html">ابدأ بصورة الهوية ←</a>
+      <ul class="trust"><li>🔒 ملفاتك ما تطلع من جهازك</li><li>بدون تسجيل</li><li>حدود أعلى من أغلب المواقع المجانية</li></ul>
+    </div>
+    <div class="card-art" aria-hidden="true"><div class="ph"></div><div class="ln"><i></i><i></i><i></i><i></i></div><span class="tag">4×6 · خلفية زرقاء</span></div>
   </div>
-  <h2>📄 ملفات PDF</h2>
+</section>
+
+<main class="wrap" id="tools">
+  <div class="sec"><h2>📸 الصور</h2></div>
   <div class="cards">
-    <a href="img2pdf.html"><b>تحويل الصور إلى PDF</b><span>صور المستندات في ملف واحد</span></a>
-    <a href="merge-pdf.html"><b>دمج ملفات PDF</b><span>أكثر من ملف في ملف واحد</span></a>
-    <a href="compress-pdf.html"><b>ضغط ملف PDF</b><span>صغّر الحجم عشان يقبله الموقع</span></a>
+    <a href="photo.html"><b>صورة الهوية والجواز والرخصة</b><span>الكويت، السعودية، الإمارات، قطر، البحرين، عُمان · مع ورقة طباعة</span><i>الأكثر استخداماً</i></a>
+    <a href="compress.html"><b>تصغير حجم الصورة</b><span>إلى 100 أو 200 KB أو أي حجم يطلبه الموقع</span><i>حتى 50 ميجا</i></a>
+    <a href="convert.html"><b>تحويل الصور</b><span>JPG، PNG، WEBP، وصور الآيفون HEIC</span><i>100 ملف مرة وحدة</i></a>
   </div>
-  <h2>🧮 أدوات ثانية</h2>
+  <div class="sec"><h2>📄 المستندات و PDF</h2></div>
   <div class="cards">
-    <a href="gpa.html"><b>حساب المعدل التراكمي</b><span>من 5 أو من 4</span></a>
-    <a href="date.html"><b>تحويل التاريخ هجري وميلادي</b><span>تاريخ اليوم وتحويل أي تاريخ</span></a>
+    <a href="word.html"><b>تعديل ملف Word</b><span>افتح، عدّل، واحفظ Word أو PDF من الجوال</span><i>جديد</i></a>
+    <a href="img2pdf.html"><b>تحويل الصور إلى PDF</b><span>صور المستندات في ملف واحد مرتب</span><i>حتى 150 صورة</i></a>
+    <a href="merge-pdf.html"><b>دمج ملفات PDF</b><span>أكثر من ملف في ملف واحد</span><i>حتى 80 ملف</i></a>
+    <a href="compress-pdf.html"><b>ضغط ملف PDF</b><span>صغّر الحجم عشان يقبله الموقع</span><i>حتى 300 ميجا</i></a>
+    <a href="convert.html"><b>تحويل PDF إلى صور</b><span>كل صفحة صورة JPG واضحة</span></a>
+  </div>
+  <div class="sec"><h2>🎓 للطلاب</h2></div>
+  <div class="cards">
+    <a href="gpa.html"><b>حساب المعدل التراكمي</b><span>من 5 أو من 4، فصلي وتراكمي</span></a>
   </div>
 </main>
 <footer class="wrap">احسبها: أدوات عربية مجانية · <a href="privacy.html">الخصوصية</a></footer>

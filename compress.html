@@ -7,18 +7,16 @@
 <meta name="description" content="صغّر حجم الصورة إلى 100 أو 200 أو أي حجم تبيه بالكيلوبايت، عشان ترفعها في المواقع الحكومية والجامعات. مجاني، والصورة ما تطلع من جوالك.">
 <link rel="icon" href="icon.png">
 <link rel="canonical" href="https://shammaria.github.io/ehsabha/compress.html">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="tools.css">
 <style>
-.drop{display:grid;place-items:center;text-align:center;border:2px dashed var(--g);border-radius:18px;padding:28px 16px;cursor:pointer;background:var(--bg)}
-.drop b{font-size:20px}.drop span{color:var(--mute);font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .chips button{background:var(--bg);border:1.5px solid var(--line);color:var(--ink);font-size:15px}
-.chips button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .res{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin-top:14px;background:var(--bg);border-radius:14px;padding:12px}
 .res img{width:96px;height:96px;object-fit:cover;border-radius:10px}
-.res b{font-size:22px;color:var(--g)}
-.dl{background:var(--coral);color:#fff;width:100%;font-size:18px;min-height:52px;margin-top:12px}
+.res b{font-size:22px;color:var(--gold)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -28,7 +26,7 @@
   <h1>تصغير حجم الصورة</h1>
   <p class="lead">اختر صورتك والحجم المطلوب، وتطلع لك صورة أصغر من الحجم بالضبط. <strong>صورتك ما تطلع من جوالك.</strong></p>
   <div class="tool">
-    <label class="drop" for="file"><div><b>🖼️ اختر صورة</b><br><span>JPG أو PNG أو صورة جوال</span></div></label>
+    <label class="drop" for="file"><div><b>🖼️ اختر صورة</b><br><span>JPG أو PNG أو صورة جوال · حتى 50 ميجا</span></div></label>
     <input id="file" type="file" accept="image/*" hidden>
     <label style="margin-top:14px">الحجم المطلوب (أقل من)</label>
     <div class="chips" id="chips"></div>
@@ -54,7 +52,7 @@ $('chips').innerHTML=P.map(k=>`<button type="button" data-k="${k}" aria-pressed=
 $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('kb').value=b.dataset.k;[...$('chips').children].forEach(x=>x.setAttribute('aria-pressed',x===b));run()};
 $('kb').oninput=()=>{[...$('chips').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===$('kb').value));run()};
 let src=null,orig=0,blob=null,name='photo';
-$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;orig=f.size;name=f.name.replace(/\.[^.]+$/,'');
+$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;if(f.size>50*1024*1024){$('out').hidden=false;$('after').textContent='الصورة أكبر من 50 ميجا';return}orig=f.size;name=f.name.replace(/\.[^.]+$/,'');
   const bmp=await createImageBitmap(f,{imageOrientation:'from-image'});src=document.createElement('canvas');src.width=bmp.width;src.height=bmp.height;
   const g=src.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,src.width,src.height);g.drawImage(bmp,0,0);run()};
 const toB=(c,q)=>new Promise(r=>c.toBlob(r,'image/jpeg',q));

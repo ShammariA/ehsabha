@@ -3,176 +3,207 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>صورة البطاقة المدنية والهوية بخلفية زرقاء أو بيضاء | الكويت والسعودية والخليج</title>
-<meta name="description" content="غيّر خلفية صورتك وقصّها على مقاس البطاقة المدنية الكويتية (خلفية زرقاء)، أو الهوية السعودية وأبشر، أو هوية الإمارات وقطر والبحرين وعُمان، مجاناً. الصورة ما تطلع من جوالك.">
+<title>صورة البطاقة المدنية والجواز والرخصة بخلفية زرقاء أو بيضاء | الكويت والسعودية والخليج</title>
+<meta name="description" content="جهّز صورة البطاقة المدنية الكويتية، الجواز، رخصة القيادة، هوية أبشر، والهوية الإماراتية والقطرية والبحرينية والعمانية: تغيير الخلفية وقص المقاس تلقائياً، وورقة طباعة. مجاناً والصورة ما تطلع من جوالك.">
 <link rel="icon" href="icon.png">
 <link rel="canonical" href="https://shammaria.github.io/ehsabha/photo.html">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="tools.css">
 <style>
-.drop{display:grid;place-items:center;text-align:center;border:2px dashed var(--g);border-radius:18px;padding:28px 16px;cursor:pointer;background:var(--bg)}
-.drop b{font-size:20px}.drop span{color:var(--mute);font-size:14px}
-.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:14px}
-@media(max-width:640px){.work{grid-template-columns:1fr}}
-.stage{background:repeating-conic-gradient(var(--line) 0 25%,transparent 0 50%) 0 0/16px 16px;border-radius:14px;display:grid;place-items:center;padding:12px;min-height:260px}
-.stage canvas{max-width:100%;max-height:420px;box-shadow:0 2px 14px rgba(0,0,0,.18);touch-action:none;cursor:grab}
-.ctl{display:grid;gap:12px;align-content:start}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{background:var(--bg);border:1.5px solid var(--line);color:var(--ink);font-size:14px;padding:0 12px}
-.chips button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
-.sw{width:44px;height:44px;border-radius:50%;padding:0;border:3px solid var(--line)}
-.sw[aria-pressed=true]{border-color:var(--coral)}
-input[type=range]{padding:0;min-height:32px;accent-color:var(--g)}
-.dl{background:var(--coral);color:#fff;width:100%;font-size:18px;min-height:52px}
-.msg{font-size:14px;color:var(--mute)}
-.spin{display:inline-block;width:18px;height:18px;border:3px solid var(--g);border-top-color:transparent;border-radius:50%;animation:r 1s linear infinite;vertical-align:middle;margin-inline-end:6px}
-@keyframes r{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.spin{animation:none}}
-[hidden]{display:none!important}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:16px}
+@media(max-width:700px){.work{grid-template-columns:1fr}}
+.stage{background:repeating-conic-gradient(var(--line) 0 25%,transparent 0 50%) 0 0/16px 16px;border-radius:16px;display:grid;place-items:center;padding:14px;min-height:280px}
+.stage canvas{max-width:100%;max-height:460px;box-shadow:0 6px 24px rgba(0,0,0,.22);touch-action:none;cursor:grab;border-radius:2px}
+.ctl{display:grid;gap:14px;align-content:start}
+.swr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw{width:42px;height:42px;border-radius:50%;padding:0;border:3px solid var(--line)}
+.sw[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--bg) inset}
+.sw.pick{position:relative;overflow:hidden;background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)}
+.sw.pick input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
+input[type=range]{padding:0;min-height:32px;accent-color:var(--gold);border:0;background:transparent}
+.spec{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.spec span{font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:2px 10px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sec{background:var(--bg);color:var(--ink);border:1.5px solid var(--gold);width:100%}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:12px 0 0;padding:0;list-style:none}
+.tips li{background:var(--card);border-radius:12px;padding:10px 12px;font-size:14px}
 </style>
 </head>
 <body>
 <header><div class="wrap bar"><a class="logo" href="./">احسبها</a><a href="./" class="back">كل الأدوات</a></div></header>
 
 <main class="wrap">
-  <h1>صورة الهوية والبطاقة المدنية</h1>
-  <p class="lead">ارفع صورتك، واختر دولتك ونوع البطاقة، ونغير الخلفية ونقص الصورة على المقاس المطلوب. <strong>صورتك ما تطلع من جوالك.</strong></p>
+  <h1>صورة الهوية والجواز والرخصة</h1>
+  <p class="lead">اختر دولتك ونوع المستند، وارفع صورتك: نشيل الخلفية بدقة، ونقص الصورة على المقاس، ونجهز لك ورقة طباعة. <strong>صورتك ما تطلع من جوالك.</strong></p>
 
   <div class="tool">
-    <label class="drop" for="file" id="dropZone"><div><b>📷 اختر صورتك</b><br><span>صورة واضحة، وجهك للكاميرا، وإضاءة زينة</span></div></label>
+    <label for="preset">نوع الصورة</label>
+    <select id="preset"></select>
+    <div class="spec" id="spec"></div>
+
+    <label class="drop" for="file" style="margin-top:14px"><div><b>📷 اختر صورتك</b><br><span>صورة واضحة، وجهك للكاميرا، وإضاءة من قدام · حتى 40 ميجا</span></div></label>
     <input id="file" type="file" accept="image/*" hidden>
     <p class="msg" id="status"></p>
 
     <div class="work" id="work" hidden>
       <div class="stage"><canvas id="out" aria-label="معاينة الصورة"></canvas></div>
       <div class="ctl">
-        <div><label for="preset">نوع الصورة</label><select id="preset"></select><p class="msg" id="spec" style="margin:6px 0 0"></p></div>
-        <div><label>لون الخلفية</label><div class="chips" id="colors"></div></div>
-        <div><label for="zoom">تكبير وتصغير</label><input id="zoom" type="range" min="0.6" max="1.6" step="0.01" value="1"></div>
-        <div><label for="moveY">فوق وتحت</label><input id="moveY" type="range" min="-0.3" max="0.3" step="0.005" value="0"></div>
-        <p class="msg">تقدر تسحب الصورة بإصبعك عشان تعدل مكانها.</p>
-        <div><label for="kb">أقصى حجم للملف (KB)، اختياري</label><input id="kb" type="number" min="20" step="10" inputmode="numeric" placeholder="مثلاً 200"></div>
-        <button type="button" class="dl" id="dl">⬇️ حمّل الصورة</button>
+        <div><label>لون الخلفية</label><div class="swr" id="colors"></div></div>
+        <div><label for="zoom">حجم الوجه</label><input id="zoom" type="range" min="0.75" max="1.3" step="0.01" value="1"></div>
+        <div><label for="moveY">فوق وتحت</label><input id="moveY" type="range" min="-0.15" max="0.15" step="0.002" value="0"></div>
+        <div><label for="light">الإضاءة</label><input id="light" type="range" min="0.8" max="1.3" step="0.01" value="1"></div>
+        <p class="msg" style="margin:0">تقدر تسحب الصورة بإصبعك عشان تعدل مكانها.</p>
+        <div><label for="kb">أقصى حجم للملف (KB)</label><input id="kb" type="number" min="20" step="10" inputmode="numeric" placeholder="بدون حد"></div>
+        <button type="button" class="dl" id="dl" style="margin:0">⬇️ حمّل الصورة</button>
+        <div class="row2">
+          <button type="button" class="sec" id="sheet6">🖨️ ورقة طباعة 4×6 إنش</button>
+          <button type="button" class="sec" id="sheetA4">🖨️ ورقة طباعة A4</button>
+        </div>
         <p class="msg" id="info"></p>
       </div>
     </div>
+    <ul class="tips">
+      <li>💡 قف قدام شباك، والضوء على وجهك</li>
+      <li>🙂 وجه طبيعي، والفم مسكّر</li>
+      <li>👓 شيل النظارة لو الجهة ما تسمح</li>
+      <li>📏 خل الجوال على مستوى عيونك</li>
+    </ul>
   </div>
-  <p class="small">تأكد دائماً من شروط الجهة الرسمية (المقاس، الخلفية، الحجم) قبل ما ترفع الصورة.</p>
+  <p class="small">المقاسات من شروط الجهات المنشورة، وممكن تتغير. تأكد دائماً من موقع الجهة الرسمية قبل ما ترفع الصورة.</p>
 
   <article>
-    <h2>كيف أغير خلفية الصورة إلى أبيض؟</h2>
-    <p>اختر صورتك، والأداة تتعرف على الشخص وتشيل الخلفية تلقائياً وتحط مكانها أبيض. تقدر تختار لون ثاني مثل الأزرق الفاتح لو الجهة تطلبه.</p>
-    <h2>مقاسات صور الهوية في دول الخليج</h2>
-    <div class="scroll"><table>
-      <thead><tr><th>الدولة</th><th>المقاس</th><th>الخلفية</th></tr></thead>
-      <tbody>
-        <tr><td>الكويت – البطاقة المدنية</td><td>4×6 سم</td><td>زرقاء</td></tr>
-        <tr><td>السعودية – الهوية (أبشر)</td><td>4×6 سم</td><td>بيضاء</td></tr>
-        <tr><td>الإمارات – الهوية</td><td>3.5×4 سم</td><td>بيضاء</td></tr>
-        <tr><td>قطر – البطاقة الشخصية</td><td>3.8×4.8 سم</td><td>رمادي فاتح</td></tr>
-        <tr><td>البحرين – الهوية</td><td>3.25×4.3 سم</td><td>بيضاء</td></tr>
-        <tr><td>عُمان – البطاقة</td><td>4×6 سم</td><td>بيضاء (تأكد من الجهة)</td></tr>
-      </tbody>
+    <h2>مقاسات الصور في دول الخليج</h2>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>المستند</th><th>المقاس</th><th>الخلفية</th></tr></thead>
+      <tbody id="tbl"></tbody>
     </table></div>
-    <p class="small">الشروط ممكن تتغير، فتأكد من موقع الجهة الرسمية قبل ما ترفع الصورة.</p>
+    <h2>كيف أغير خلفية الصورة إلى أزرق للبطاقة المدنية؟</h2>
+    <p>اختر "الكويت – البطاقة المدنية"، وارفع صورتك. الأداة تشيل الخلفية وتحط أزرق تلقائياً، وتقص الصورة 4×6. تقدر تغير اللون من الألوان أو تختار لون بنفسك.</p>
+    <h2>وش هي ورقة الطباعة؟</h2>
+    <p>تحط أكثر من نسخة من صورتك على ورقة 4×6 إنش أو A4، مع خطوط القص. تطبعها في أي مكتبة أو استوديو بسعر رخيص بدل ما تصور من جديد.</p>
     <h2>هل صورتي آمنة؟</h2>
-    <p>إي. كل الشغل يصير داخل متصفحك، وما نرفع صورتك لأي سيرفر.</p>
+    <p>إي. الذكاء الاصطناعي يشتغل داخل متصفحك، وما نرفع صورتك لأي سيرفر.</p>
   </article>
 </main>
 <footer class="wrap">احسبها: أدوات عربية مجانية · <a href="privacy.html">الخصوصية</a></footer>
 
 <script type="module">
 const $=i=>document.getElementById(i);
+const BLUE='#3d8fe0',WHITE='#ffffff',GREY='#eeeeee';
+// [country, doc, wmm, hmm, pxW, pxH, bg, maxKB, headRatio]
 const P=[
- ['الكويت','البطاقة المدنية',40,60,600,900,'#4a7fd0',2000],
- ['السعودية','الهوية الوطنية / الإقامة (أبشر)',40,60,600,900,'#ffffff',1000],
- ['الإمارات','الهوية الإماراتية',35,40,826,945,'#ffffff',0],
- ['قطر','البطاقة الشخصية',38,48,898,1134,'#eeeeee',0],
- ['البحرين','بطاقة الهوية',32.5,43,933,1244,'#ffffff',2000],
- ['عُمان','البطاقة الشخصية / الإقامة',40,60,600,900,'#ffffff',0],
- ['عام','جواز وفيزا شنغن 3.5×4.5',35,45,827,1063,'#ffffff',0],
- ['عام','فيزا أمريكا 2×2 إنش',51,51,600,600,'#ffffff',240],
- ['عام','صورة 4×6',40,60,600,900,'#ffffff',0],
- ['عام','صورة 3×4',30,40,600,800,'#ffffff',0]];
-const COLORS=[['أبيض','#ffffff'],['أزرق (الكويت)','#4a7fd0'],['أزرق فاتح','#dbe9f7'],['رمادي فاتح','#eeeeee']];
-let size=P[0],bg=P[0][6],img=null,cut=null,face=null,off={x:0,y:0};
-$('preset').innerHTML=P.map((p,i)=>`<option value="${i}">${p[0]==='عام'?'':'🇬🇨 '}${p[0]} – ${p[1]}</option>`).join('').replaceAll('🇬🇨 ','');
-$('colors').innerHTML=COLORS.map(c=>`<button type="button" class="sw" data-c="${c[1]}" title="${c[0]}" aria-label="${c[0]}" style="background:${c[1]}"></button>`).join('');
-function setColor(c){bg=c;[...$('colors').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===c))}
+ ['الكويت','البطاقة المدنية',40,60,600,900,BLUE,2000,.62],
+ ['الكويت','الجواز',40,50,800,1000,BLUE,0,.7],
+ ['الكويت','رخصة القيادة',40,60,600,900,BLUE,1000,.62],
+ ['السعودية','الهوية / الإقامة (أبشر)',40,60,600,900,WHITE,1000,.62],
+ ['السعودية','الجواز',40,60,600,900,WHITE,0,.62],
+ ['السعودية','رخصة القيادة',40,60,600,900,WHITE,0,.62],
+ ['الإمارات','الهوية',35,40,826,945,WHITE,0,.72],
+ ['الإمارات','الجواز',40,60,945,1417,WHITE,0,.66],
+ ['قطر','البطاقة الشخصية',38,48,898,1134,GREY,0,.72],
+ ['قطر','الجواز',38,48,898,1134,GREY,0,.72],
+ ['البحرين','الهوية',32.5,43,933,1244,WHITE,2000,.72],
+ ['البحرين','الجواز الإلكتروني',32.5,43,933,1244,WHITE,1000,.72],
+ ['عُمان','البطاقة / الإقامة',40,60,600,900,WHITE,0,.62],
+ ['عُمان','الجواز',40,60,600,900,BLUE,0,.62],
+ ['عام','فيزا شنغن وبريطانيا',35,45,827,1063,GREY,0,.72],
+ ['عام','فيزا أمريكا 2×2 إنش',51,51,600,600,WHITE,240,.6],
+ ['عام','صورة 4×6',40,60,600,900,WHITE,0,.62],
+ ['عام','صورة 3×4',30,40,600,800,WHITE,0,.7]];
+const CN={[BLUE]:'زرقاء',[WHITE]:'بيضاء',[GREY]:'رمادي فاتح'};
+const groups=[...new Set(P.map(p=>p[0]))];
+$('preset').innerHTML=groups.map(g=>`<optgroup label="${g==='عام'?'مقاسات عامة':g}">${P.map((p,i)=>p[0]===g?`<option value="${i}">${g==='عام'?'':g+' – '}${p[1]}</option>`:'').join('')}</optgroup>`).join('');
+$('tbl').innerHTML=P.filter(p=>p[0]!=='عام').map(p=>`<tr><td>${p[0]} – ${p[1]}</td><td>${p[2]/10}×${p[3]/10} سم</td><td>${CN[p[6]]}</td></tr>`).join('');
+const COLORS=[['أبيض',WHITE],['أزرق',BLUE],['أزرق فاتح','#cfe3f7'],['رمادي فاتح',GREY]];
+$('colors').innerHTML=COLORS.map(c=>`<button type="button" class="sw" data-c="${c[1]}" title="${c[0]}" aria-label="${c[0]}" style="background:${c[1]}"></button>`).join('')+`<label class="sw pick" title="لون ثاني" aria-label="اختر لون"><input type="color" id="custom" value="#3d8fe0"></label>`;
+
+let size=P[0],bg=size[6],img=null,fg=null,alpha=null,face=null,off={x:0,y:0};
+function setColor(c){bg=c;[...$('colors').querySelectorAll('button')].forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===c))}
 function applyPreset(){size=P[+$('preset').value];setColor(size[6]);$('kb').value=size[7]||'';
-  const bgName=(COLORS.find(c=>c[1]===size[6])||['أبيض'])[0].replace(' (الكويت)','');
-  $('spec').textContent=`${size[2]}×${size[3]} مم · ${size[4]}×${size[5]} بكسل · خلفية ${bgName}${size[7]?` · أقل من ${size[7]>=1000?size[7]/1000+' ميجا':size[7]+' KB'}`:''}`;draw()}
-$('preset').onchange=applyPreset;
+  $('spec').innerHTML=[`${size[2]}×${size[3]} مم`,`${size[4]}×${size[5]} بكسل`,`خلفية ${CN[size[6]]}`,size[7]?`أقل من ${size[7]>=1000?size[7]/1000+' ميجا':size[7]+' KB'}`:''].filter(Boolean).map(t=>`<span>${t}</span>`).join('');
+  off={x:0,y:0};draw()}
+$('preset').onchange=applyPreset;applyPreset();
 $('colors').onclick=e=>{const b=e.target.closest('button');if(!b)return;setColor(b.dataset.c);draw()};
-$('zoom').oninput=draw;$('moveY').oninput=draw;
-let seg=null,det=null;
-async function loadAI(){
-  if(seg)return;
-  const V='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
-  const {FilesetResolver,ImageSegmenter,FaceDetector}=await import(V+'/vision_bundle.mjs');
-  const fs=await FilesetResolver.forVisionTasks(V+'/wasm');
-  seg=await ImageSegmenter.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/latest/selfie_multiclass_256x256.tflite'},runningMode:'IMAGE',outputConfidenceMasks:true,outputCategoryMask:false});
-  det=await FaceDetector.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/latest/blaze_face_short_range.tflite'},runningMode:'IMAGE'});
-}
+$('custom').oninput=e=>{setColor(e.target.value);draw()};
+['zoom','moveY','light'].forEach(i=>$(i).oninput=draw);
+
+// ---------- AI ----------
+let T=null,modnet=null,proc=null,det=null,mpSeg=null;
+async function loadFace(){if(det)return;const V='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+  const m=await import(V+'/vision_bundle.mjs');const fs=await m.FilesetResolver.forVisionTasks(V+'/wasm');
+  det=await m.FaceDetector.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/latest/blaze_face_short_range.tflite'},runningMode:'IMAGE'});
+  window.__mp={m,fs}}
+async function loadMatte(){if(modnet)return;T=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2');T.env.allowLocalModels=false;
+  [modnet,proc]=await Promise.all([T.AutoModel.from_pretrained('Xenova/modnet',{dtype:'fp32'}),T.AutoProcessor.from_pretrained('Xenova/modnet')])}
+async function matteModnet(c){const ri=await T.RawImage.fromURL(c.toDataURL('image/jpeg',.95));const {pixel_values}=await proc(ri);const {output}=await modnet({input:pixel_values});
+  const m=await T.RawImage.fromTensor(output[0].mul(255).to('uint8')).resize(c.width,c.height);return m.data}
+async function matteMP(c){const {m,fs}=window.__mp;if(!mpSeg)mpSeg=await m.ImageSegmenter.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/latest/selfie_multiclass_256x256.tflite'},runningMode:'IMAGE',outputConfidenceMasks:true,outputCategoryMask:false});
+  const r=mpSeg.segment(c),b=r.confidenceMasks[0].getAsFloat32Array(),a=new Uint8ClampedArray(b.length);for(let i=0;i<b.length;i++)a[i]=255*Math.min(1,Math.max(0,((1-b[i])-.2)/.6));return a}
 
 $('file').onchange=async()=>{
   const f=$('file').files[0];if(!f)return;
-  $('status').innerHTML='<span class="spin"></span>جاري تجهيز الصورة… (أول مرة ممكن تاخذ ثواني)';
+  if(f.size>40*1024*1024){$('status').textContent='الصورة أكبر من 40 ميجا، اختر صورة أصغر.';return}
+  const st=t=>$('status').innerHTML=`<span class="spin"></span>${t}`;
+  st('جاري تحميل الذكاء الاصطناعي… (أول مرة بس، تقريباً 25 ميجا)');
   try{
     const bmp=await createImageBitmap(f,{imageOrientation:'from-image'});
-    const sc=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+    const sc=Math.min(1,2000/Math.max(bmp.width,bmp.height));
     img=document.createElement('canvas');img.width=Math.round(bmp.width*sc);img.height=Math.round(bmp.height*sc);
     img.getContext('2d').drawImage(bmp,0,0,img.width,img.height);
-    await loadAI();
-    // background removal
-    const r=seg.segment(img);const m=r.confidenceMasks[0];const bgc=m.getAsFloat32Array();const mw=m.width,mh=m.height;
-    cut=document.createElement('canvas');cut.width=img.width;cut.height=img.height;
-    const cx=cut.getContext('2d');cx.drawImage(img,0,0);
-    const id=cx.getImageData(0,0,cut.width,cut.height),d=id.data;
-    for(let y=0;y<cut.height;y++){const my=Math.min(mh-1,(y*mh/cut.height)|0);for(let x=0;x<cut.width;x++){const mx=Math.min(mw-1,(x*mw/cut.width)|0);let a=1-bgc[my*mw+mx];a=Math.min(1,Math.max(0,(a-0.15)/0.7));d[(y*cut.width+x)*4+3]=a*255}}
-    cx.putImageData(id,0,0);r.close&&r.close();
-    // face
-    const fr=det.detect(img);const b=fr.detections[0]?.boundingBox;
-    face=b?{x:b.originX+b.width/2,top:b.originY,h:b.height}:{x:img.width/2,top:img.height*0.2,h:img.height*0.35};
-    off={x:0,y:0};$('zoom').value=1;$('moveY').value=0;
-    $('status').textContent=b?'✅ جاهزة! عدّل لو تبي، وبعدين حمّل.':'⚠️ ما لقينا الوجه بوضوح، عدّل المكان بنفسك.';
-    $('work').hidden=false;applyPreset();
-  }catch(e){console.error(e);$('status').textContent='صار خطأ. جرب صورة ثانية، أو حدّث الصفحة.'}
+    await loadFace();
+    let a;
+    try{await loadMatte();st('جاري قص الخلفية بدقة…');a=await matteModnet(img)}catch(e){console.warn('modnet failed',e);st('جاري قص الخلفية…');a=await matteMP(img)}
+    // refine: gamma on edges to remove halo, keep hair soft
+    alpha=new Uint8ClampedArray(a.length);for(let i=0;i<a.length;i++){const v=a[i]/255;alpha[i]=255*Math.min(1,Math.max(0,(v-.06)/.88))}
+    fg=document.createElement('canvas');fg.width=img.width;fg.height=img.height;const fx=fg.getContext('2d');fx.drawImage(img,0,0);
+    const id=fx.getImageData(0,0,fg.width,fg.height),d=id.data;for(let i=0;i<alpha.length;i++)d[i*4+3]=alpha[i];fx.putImageData(id,0,0);
+    // face + crown from matte
+    const fr=det.detect(img).detections[0];
+    if(fr){const b=fr.boundingBox,cx=b.originX+b.width/2,chin=b.originY+b.height*1.02;let crown=b.originY;
+      const x0=Math.max(0,Math.round(cx-b.width*.3)),x1=Math.min(img.width-1,Math.round(cx+b.width*.3));
+      for(let y=Math.max(0,Math.round(b.originY-b.height*1.2));y<b.originY;y++){let n=0;for(let x=x0;x<=x1;x+=2)if(alpha[y*img.width+x]>140)n++;if(n>(x1-x0)/2*.25){crown=y;break}}
+      if(b.originY-crown<b.height*.15)crown=b.originY-b.height*.45;
+      face={cx,crown,chin,ok:true}}
+    else face={cx:img.width/2,crown:img.height*.12,chin:img.height*.55,ok:false};
+    off={x:0,y:0};$('zoom').value=1;$('moveY').value=0;$('light').value=1;
+    $('status').textContent=face.ok?'✅ جاهزة! راجعها وعدّل لو تبي، وبعدين حمّل.':'⚠️ ما لقينا الوجه بوضوح، عدّل الحجم والمكان بنفسك.';
+    $('work').hidden=false;draw();$('work').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(e){console.error(e);$('status').textContent='صار خطأ. تأكد من النت، أو جرب صورة ثانية.'}
 };
 
-function draw(){
-  if(!cut)return;
-  const W=size[4],H=size[5];
-  const c=$('out');c.width=W;c.height=H;const g=c.getContext('2d');
-  g.fillStyle=bg;g.fillRect(0,0,W,H);
-  // head ≈ face box × 1.45 (adds hair + chin); head should fill ~62% of height, top of head ~9% from top
-  const head=face.h*1.45,s=(H*0.72/head)*(+$('zoom').value);
-  const headTop=face.top-face.h*0.35;
-  const dx=W/2-face.x*s+off.x,dy=H*(0.10+ +$('moveY').value)-headTop*s+off.y;
-  g.imageSmoothingQuality='high';g.drawImage(cut,dx,dy,cut.width*s,cut.height*s);
-  $('info').textContent=`${W}×${H} بكسل`;
-}
-// drag
+function render(W,H){
+  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  g.fillStyle=bg;g.fillRect(0,0,W,H);if(!fg)return c;
+  const head=face.chin-face.crown,s=(H*size[8]/head)*(+$('zoom').value);
+  const top=H*(1-size[8])*.42;
+  const dx=W/2-face.cx*s+off.x*W,dy=top-face.crown*s+(+$('moveY').value)*H+off.y*H;
+  g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
+  const L=+$('light').value;if(L!==1&&'filter' in g)g.filter=`brightness(${L}) contrast(${1+(L-1)*.3})`;
+  g.drawImage(fg,dx,dy,fg.width*s,fg.height*s);g.filter='none';return c}
+function draw(){if(!fg)return;const r=render(size[4],size[5]),c=$('out');c.width=r.width;c.height=r.height;c.getContext('2d').drawImage(r,0,0);$('info').textContent=`${size[4]}×${size[5]} بكسل · ${size[2]}×${size[3]} مم`}
 let drag=null;const cv=$('out');
 cv.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,ox:off.x,oy:off.y};cv.setPointerCapture(e.pointerId)};
-cv.onpointermove=e=>{if(!drag)return;const k=cv.width/cv.getBoundingClientRect().width;off.x=drag.ox+(e.clientX-drag.x)*k;off.y=drag.oy+(e.clientY-drag.y)*k;draw()};
+cv.onpointermove=e=>{if(!drag)return;const r=cv.getBoundingClientRect();off.x=drag.ox+(e.clientX-drag.x)/r.width;off.y=drag.oy+(e.clientY-drag.y)/r.height;draw()};
 cv.onpointerup=cv.onpointercancel=()=>drag=null;
 
-async function blobUnder(canvas,maxKB){
-  const get=q=>new Promise(r=>canvas.toBlob(r,'image/jpeg',q));
-  if(!maxKB)return get(0.95);
-  let lo=0.3,hi=0.95,best=null;
-  for(let i=0;i<8;i++){const q=(lo+hi)/2,b=await get(q);if(b.size<=maxKB*1024){best=b;lo=q}else hi=q}
-  if(best)return best;
-  // still too big: shrink
-  let c=canvas;for(let i=0;i<6;i++){const n=document.createElement('canvas');n.width=Math.round(c.width*0.8);n.height=Math.round(c.height*0.8);n.getContext('2d').drawImage(c,0,0,n.width,n.height);c=n;const b=await new Promise(r=>c.toBlob(r,'image/jpeg',0.8));if(b.size<=maxKB*1024)return b}
-  return get(0.3);
-}
-$('dl').onclick=async()=>{
-  const b=await blobUnder($('out'),+$('kb').value||0);
-  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='photo-'+size[2]+'x'+size[3]+'.jpg';document.body.append(a);a.click();a.remove();
-  $('info').textContent=`حجم الملف: ${Math.round(b.size/1024)} KB`;
-};
+const toB=(c,q)=>new Promise(r=>c.toBlob(r,'image/jpeg',q));
+async function under(c,kb){if(!kb)return toB(c,.95);let lo=.4,hi=.97,best=null;
+  for(let i=0;i<8;i++){const q=(lo+hi)/2,b=await toB(c,q);if(b.size<=kb*1024){best=b;lo=q}else hi=q}
+  if(best)return best;for(let i=0;i<8;i++){const n=document.createElement('canvas');n.width=Math.round(c.width*.85);n.height=Math.round(c.height*.85);const g=n.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(c,0,0,n.width,n.height);c=n;const b=await toB(c,.85);if(b.size<=kb*1024)return b}return toB(c,.5)}
+function save(b,name){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();a.remove()}
+$('dl').onclick=async()=>{const b=await under($('out'),+$('kb').value||0);save(b,`photo-${size[2]}x${size[3]}mm.jpg`);$('info').textContent=`✅ ${size[4]}×${size[5]} بكسل · ${Math.round(b.size/1024)} KB`};
+
+// print sheet at 300 dpi with cut lines
+async function sheet(Wmm,Hmm,name){
+  const dpi=300,px=mm=>Math.round(mm/25.4*dpi),W=px(Wmm),H=px(Hmm),pw=px(size[2]),ph=px(size[3]),gap=px(3),m=px(5);
+  const cols=Math.max(1,Math.floor((W-2*m+gap)/(pw+gap))),rows=Math.max(1,Math.floor((H-2*m+gap)/(ph+gap)));
+  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);
+  const one=render(pw,ph),ox=(W-(cols*pw+(cols-1)*gap))/2,oy=(H-(rows*ph+(rows-1)*gap))/2;
+  g.strokeStyle='#bbb';g.lineWidth=1;
+  for(let r=0;r<rows;r++)for(let k=0;k<cols;k++){const x=ox+k*(pw+gap),y=oy+r*(ph+gap);g.drawImage(one,x,y);g.strokeRect(x-.5,y-.5,pw+1,ph+1)}
+  save(await toB(c,.95),name);$('info').textContent=`✅ ${cols*rows} صور على الورقة`}
+$('sheet6').onclick=()=>fg&&sheet(101.6,152.4,`print-4x6in-${size[2]}x${size[3]}mm.jpg`);
+$('sheetA4').onclick=()=>fg&&sheet(210,297,`print-A4-${size[2]}x${size[3]}mm.jpg`);
 </script>
 </body>
 </html>

@@ -7,7 +7,7 @@
 <meta name="description" content="ادمج أكثر من ملف PDF في ملف واحد مجاناً من الجوال، ورتبها بالترتيب اللي تبيه. ملفاتك ما تطلع من جهازك.">
 <link rel="icon" href="icon.png">
 <link rel="canonical" href="https://shammaria.github.io/ehsabha/merge-pdf.html">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="tools.css">
 </head>
@@ -17,7 +17,7 @@
   <h1>دمج ملفات PDF</h1>
   <p class="lead">اختر ملفات PDF، رتبها، وتطلع لك في ملف واحد. <strong>ملفاتك ما تطلع من جهازك.</strong></p>
   <div class="tool">
-    <label class="drop" for="file"><div><b>📄 اختر ملفات PDF</b><br><span>تقدر تختار أكثر من ملف</span></div></label>
+    <label class="drop" for="file"><div><b>📄 اختر ملفات PDF</b><br><span>حتى 80 ملف و 600 ميجا</span></div></label>
     <input id="file" type="file" accept="application/pdf,.pdf" multiple hidden>
     <div class="list" id="list"></div>
     <button type="button" class="dl" id="go" hidden>⬇️ ادمج وحمّل</button>
@@ -27,7 +27,7 @@
     <h2>كيف أدمج ملفات PDF؟</h2>
     <p>اختر الملفات، ورتبها بالأسهم، واضغط "ادمج وحمّل". يطلع لك ملف واحد فيه كل الصفحات بالترتيب.</p>
     <h2>هل فيه حد لعدد الملفات؟</h2>
-    <p>لا. بس الملفات الكبيرة جداً ممكن تاخذ وقت على الجوالات القديمة.</p>
+    <p>تقدر تدمج حتى 80 ملف وبحجم إجمالي 600 ميجا مرة وحدة، ببلاش وبدون تسجيل. الملفات الكبيرة جداً ممكن تاخذ وقت على الجوالات القديمة.</p>
   </article>
 </main>
 <footer class="wrap">احسبها: أدوات عربية مجانية · <a href="privacy.html">الخصوصية</a></footer>
@@ -37,7 +37,9 @@
 const $=i=>document.getElementById(i);
 let items=[];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-$('file').onchange=()=>{items.push(...$('file').files);$('file').value='';draw()};
+$('file').onchange=()=>{const add=[...$('file').files];$('file').value='';const all=items.concat(add);
+  if(all.length>80){$('msg').textContent='الحد 80 ملف في المرة.';return}if(all.reduce((a,f)=>a+f.size,0)>600*1024*1024){$('msg').textContent='الحجم الإجمالي أكبر من 600 ميجا.';return}
+  items=all;draw()};
 function draw(){
   $('list').innerHTML=items.map((f,i)=>`<div class="it"><div class="pdf">PDF</div><span>${i+1}. ${esc(f.name)}</span><div class="mv"><button type="button" data-u="${i}" aria-label="لفوق">▲</button><button type="button" data-d="${i}" aria-label="لتحت">▼</button><button type="button" data-x="${i}" aria-label="حذف">×</button></div></div>`).join('');
   $('go').hidden=items.length<2;$('msg').textContent=items.length===1?'اختر ملف ثاني على الأقل.':'';

@@ -7,7 +7,7 @@
 <meta name="description" content="حوّل صور الجوال (الهوية، الشهادات، المستندات) إلى ملف PDF واحد مجاناً، ورتبها وحدد الحجم. الصور ما تطلع من جوالك.">
 <link rel="icon" href="icon.png">
 <link rel="canonical" href="https://shammaria.github.io/ehsabha/img2pdf.html">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="tools.css">
 </head>
@@ -17,7 +17,7 @@
   <h1>تحويل الصور إلى PDF</h1>
   <p class="lead">اختر صور مستنداتك، رتبها، وتطلع لك في ملف PDF واحد جاهز للرفع. <strong>صورك ما تطلع من جوالك.</strong></p>
   <div class="tool">
-    <label class="drop" for="file"><div><b>🖼️ اختر الصور</b><br><span>تقدر تختار أكثر من صورة</span></div></label>
+    <label class="drop" for="file"><div><b>🖼️ اختر الصور</b><br><span>حتى 150 صورة و 500 ميجا</span></div></label>
     <input id="file" type="file" accept="image/*" multiple hidden>
     <div class="list" id="list"></div>
     <div class="two" id="opts" hidden>
@@ -40,7 +40,9 @@
 {
 const $=i=>document.getElementById(i);
 let items=[];
-$('file').onchange=async()=>{for(const f of $('file').files){items.push({f,url:URL.createObjectURL(f)})}$('file').value='';draw()};
+$('file').onchange=async()=>{const add=[...$('file').files];$('file').value='';const tot=items.concat(add.map(f=>({f}))).reduce((a,i)=>a+i.f.size,0);
+  if(items.length+add.length>150){$('msg').textContent='الحد 150 صورة في الملف الواحد.';return}if(tot>500*1024*1024){$('msg').textContent='الحجم الإجمالي أكبر من 500 ميجا.';return}
+  for(const f of add)items.push({f,url:URL.createObjectURL(f)});draw()};
 function draw(){
   $('list').innerHTML=items.map((it,i)=>`<div class="it"><img src="${it.url}" alt=""><span>صفحة ${i+1}</span><div class="mv"><button type="button" data-u="${i}" aria-label="لفوق">▲</button><button type="button" data-d="${i}" aria-label="لتحت">▼</button><button type="button" data-x="${i}" aria-label="حذف">×</button></div></div>`).join('');
   const has=items.length>0;$('opts').hidden=!has;$('go').hidden=!has;$('msg').textContent=has?`${items.length} صورة`:'';
