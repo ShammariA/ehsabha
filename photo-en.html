@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ID, passport & licence photo maker with blue or white background | Kuwait, Saudi & Gulf</title>
+<meta name="description" content="Make a Kuwait civil ID, passport, driving licence, Saudi Absher ID, or UAE, Qatar, Bahrain and Oman ID photo: automatic background change and cropping, plus a print sheet. Free, and your photo never leaves your phone.">
+<link rel="icon" href="icon.png">
+<link rel="canonical" href="https://sheelapp.github.io/photo-en.html">
+<link rel="alternate" hreflang="ar" href="https://sheelapp.github.io/photo.html">
+<link rel="alternate" hreflang="en" href="https://sheelapp.github.io/photo-en.html">
+<link rel="alternate" hreflang="x-default" href="https://sheelapp.github.io/photo.html">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="tools.css">
+<style>
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:16px}
+@media(max-width:700px){.work{grid-template-columns:1fr}}
+.stage{background:repeating-conic-gradient(var(--line) 0 25%,transparent 0 50%) 0 0/16px 16px;border-radius:16px;display:grid;place-items:center;padding:14px;min-height:280px}
+.stage canvas{max-width:100%;max-height:460px;box-shadow:0 6px 24px rgba(0,0,0,.22);touch-action:none;cursor:grab;border-radius:2px}
+.ctl{display:grid;gap:14px;align-content:start}
+.swr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw{width:42px;height:42px;border-radius:50%;padding:0;border:3px solid var(--line)}
+.sw[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--bg) inset}
+.sw.pick{position:relative;overflow:hidden;background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)}
+.sw.pick input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
+input[type=range]{padding:0;min-height:32px;accent-color:var(--gold);border:0;background:transparent}
+.spec{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.spec span{font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:2px 10px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sec{background:var(--bg);color:var(--ink);border:1.5px solid var(--gold);width:100%}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:12px 0 0;padding:0;list-style:none}
+.tips li{background:var(--card);border-radius:12px;padding:10px 12px;font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><a class="logo" href="en.html">Sheel Al-Laila<small>We carry the load of your files</small></a><span class="nav"><a href="photo.html" class="back lang">عربي</a><a href="convert-en.html" class="back cv">⚡ Convert a file</a><a href="en.html" class="back">All tools</a></span></div></header>
+
+<main class="wrap">
+  <h1>ID, passport & licence photo</h1>
+  <p class="lead">Pick your country and document, upload a photo: we remove the background precisely, crop to size and prepare a print sheet. <strong>Your photo never leaves your phone.</strong></p>
+
+  <div class="tool">
+    <label for="preset">Photo type</label>
+    <select id="preset"></select>
+    <div class="spec" id="spec"></div>
+
+    <label class="drop" for="file" style="margin-top:14px"><div><b>📷 Choose your photo</b><br><span>Clear photo, facing the camera, light from the front · up to 40 MB</span></div></label>
+    <input id="file" type="file" accept="image/*" hidden>
+    <p class="msg" id="status"></p>
+
+    <div class="work" id="work" hidden>
+      <div class="stage"><canvas id="out" aria-label="Photo preview"></canvas></div>
+      <div class="ctl">
+        <div><label>Background colour</label><div class="swr" id="colors"></div></div>
+        <div><label for="zoom">Face size</label><input id="zoom" type="range" min="0.75" max="1.3" step="0.01" value="1"></div>
+        <div><label for="moveY">Up / down</label><input id="moveY" type="range" min="-0.15" max="0.15" step="0.002" value="0"></div>
+        <div><label for="light">Brightness</label><input id="light" type="range" min="0.8" max="1.3" step="0.01" value="1"></div>
+        <p class="msg" style="margin:0">You can drag the photo to adjust its position.</p>
+        <div><label for="kb">Max file size (KB)</label><input id="kb" type="number" min="20" step="10" inputmode="numeric" placeholder="No limit"></div>
+        <button type="button" class="dl" id="dl" style="margin:0">⬇️ Download photo</button>
+        <div class="row2">
+          <button type="button" class="sec" id="sheet6">🖨️ 4×6 inch print sheet</button>
+          <button type="button" class="sec" id="sheetA4">🖨️ A4 print sheet</button>
+        </div>
+        <p class="msg" id="info"></p>
+      </div>
+    </div>
+    <ul class="tips">
+      <li>💡 Stand facing a window, light on your face</li>
+      <li>🙂 Neutral face, mouth closed</li>
+      <li>👓 Remove glasses if not allowed</li>
+      <li>📏 Hold the phone at eye level</li>
+    </ul>
+  </div>
+  <p class="small">Sizes come from published requirements and may change. Always check the official authority’s website before you submit.</p>
+
+  <article>
+    <h2>Photo sizes in the Gulf</h2>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Document</th><th>Size</th><th>Background</th></tr></thead>
+      <tbody id="tbl"></tbody>
+    </table></div>
+    <h2>How do I make a blue background for the Kuwait civil ID?</h2>
+    <p>Choose "Kuwait – Civil ID" and upload your photo. The tool removes the background, adds blue automatically and crops to 4×6. You can change the colour or pick your own.</p>
+    <h2>What is the print sheet?</h2>
+    <p>It puts several copies of your photo on a 4×6 inch or A4 sheet with cut lines. Print it cheaply at any print shop instead of paying a studio.</p>
+    <h2>Is my photo safe?</h2>
+    <p>Yes. The AI runs inside your browser, and we never upload your photo to any server.</p>
+  </article>
+</main>
+<footer class="wrap">Sheel Al-Laila: free file tools · <a href="privacy-en.html">Privacy</a></footer>
+
+<script type="module">
+const $=i=>document.getElementById(i);
+const BLUE='#3d8fe0',WHITE='#ffffff',GREY='#eeeeee';
+// [country, doc, wmm, hmm, pxW, pxH, bg, maxKB, headRatio]
+const P=[
+ ['Kuwait','Civil ID',40,60,600,900,BLUE,2000,.62],
+ ['Kuwait','Passport',40,50,800,1000,BLUE,0,.7],
+ ['Kuwait','Driving licence',40,60,600,900,BLUE,1000,.62],
+ ['Saudi Arabia','ID / Iqama (Absher)',40,60,600,900,WHITE,1000,.62],
+ ['Saudi Arabia','Passport',40,60,600,900,WHITE,0,.62],
+ ['Saudi Arabia','Driving licence',40,60,600,900,WHITE,0,.62],
+ ['UAE','ID card',35,40,826,945,WHITE,0,.72],
+ ['UAE','Passport',40,60,945,1417,WHITE,0,.66],
+ ['Qatar','QID card',38,48,898,1134,GREY,0,.72],
+ ['Qatar','Passport',38,48,898,1134,GREY,0,.72],
+ ['Bahrain','ID card',32.5,43,933,1244,WHITE,2000,.72],
+ ['Bahrain','e-Passport',32.5,43,933,1244,WHITE,1000,.72],
+ ['Oman','ID / Residence card',40,60,600,900,WHITE,0,.62],
+ ['Oman','Passport',40,60,600,900,BLUE,0,.62],
+ ['General','Schengen & UK visa',35,45,827,1063,GREY,0,.72],
+ ['General','US visa 2×2 inch',51,51,600,600,WHITE,240,.6],
+ ['General','4×6 photo',40,60,600,900,WHITE,0,.62],
+ ['General','3×4 photo',30,40,600,800,WHITE,0,.7]];
+const CN={[BLUE]:'blue',[WHITE]:'white',[GREY]:'light grey'};
+const groups=[...new Set(P.map(p=>p[0]))];
+$('preset').innerHTML=groups.map(g=>`<optgroup label="${g==='General'?'General sizes':g}">${P.map((p,i)=>p[0]===g?`<option value="${i}">${g==='General'?'':g+' – '}${p[1]}</option>`:'').join('')}</optgroup>`).join('');
+$('tbl').innerHTML=P.filter(p=>p[0]!=='General').map(p=>`<tr><td>${p[0]} – ${p[1]}</td><td>${p[2]/10}×${p[3]/10} cm</td><td>${CN[p[6]]}</td></tr>`).join('');
+const COLORS=[['White',WHITE],['Blue',BLUE],['Light blue','#cfe3f7'],['light grey',GREY]];
+$('colors').innerHTML=COLORS.map(c=>`<button type="button" class="sw" data-c="${c[1]}" title="${c[0]}" aria-label="${c[0]}" style="background:${c[1]}"></button>`).join('')+`<label class="sw pick" title="Other colour" aria-label="Pick a colour"><input type="color" id="custom" value="#3d8fe0"></label>`;
+
+let size=P[0],bg=size[6],img=null,fg=null,alpha=null,face=null,off={x:0,y:0};
+function setColor(c){bg=c;[...$('colors').querySelectorAll('button')].forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===c))}
+function applyPreset(){size=P[+$('preset').value];setColor(size[6]);$('kb').value=size[7]||'';
+  $('spec').innerHTML=[`${size[2]}×${size[3]} mm`,`${size[4]}×${size[5]} px`,`background ${CN[size[6]]}`,size[7]?`under ${size[7]>=1000?size[7]/1000+' MB':size[7]+' KB'}`:''].filter(Boolean).map(t=>`<span>${t}</span>`).join('');
+  off={x:0,y:0};draw()}
+$('preset').onchange=applyPreset;applyPreset();
+$('colors').onclick=e=>{const b=e.target.closest('button');if(!b)return;setColor(b.dataset.c);draw()};
+$('custom').oninput=e=>{setColor(e.target.value);draw()};
+['zoom','moveY','light'].forEach(i=>$(i).oninput=draw);
+
+// ---------- AI ----------
+let T=null,modnet=null,proc=null,det=null,mpSeg=null;
+async function loadFace(){if(det)return;const V='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+  const m=await import(V+'/vision_bundle.mjs');const fs=await m.FilesetResolver.forVisionTasks(V+'/wasm');
+  det=await m.FaceDetector.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/latest/blaze_face_short_range.tflite'},runningMode:'IMAGE'});
+  window.__mp={m,fs}}
+async function loadMatte(){if(modnet)return;T=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2');T.env.allowLocalModels=false;
+  [modnet,proc]=await Promise.all([T.AutoModel.from_pretrained('Xenova/modnet',{dtype:'fp32'}),T.AutoProcessor.from_pretrained('Xenova/modnet')])}
+async function matteModnet(c){const ri=await T.RawImage.fromURL(c.toDataURL('image/jpeg',.95));const {pixel_values}=await proc(ri);const {output}=await modnet({input:pixel_values});
+  const m=await T.RawImage.fromTensor(output[0].mul(255).to('uint8')).resize(c.width,c.height);return m.data}
+async function matteMP(c){const {m,fs}=window.__mp;if(!mpSeg)mpSeg=await m.ImageSegmenter.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/latest/selfie_multiclass_256x256.tflite'},runningMode:'IMAGE',outputConfidenceMasks:true,outputCategoryMask:false});
+  const r=mpSeg.segment(c),b=r.confidenceMasks[0].getAsFloat32Array(),a=new Uint8ClampedArray(b.length);for(let i=0;i<b.length;i++)a[i]=255*Math.min(1,Math.max(0,((1-b[i])-.2)/.6));return a}
+
+$('file').onchange=async()=>{
+  const f=$('file').files[0];if(!f)return;
+  if(f.size>40*1024*1024){$('status').textContent='The photo is over 40 MB, please choose a smaller one.';return}
+  const st=t=>$('status').innerHTML=`<span class="spin"></span>${t}`;
+  st('Loading the AI… (first time only, about 25 MB)');
+  try{
+    const bmp=await createImageBitmap(f,{imageOrientation:'from-image'});
+    const sc=Math.min(1,2000/Math.max(bmp.width,bmp.height));
+    img=document.createElement('canvas');img.width=Math.round(bmp.width*sc);img.height=Math.round(bmp.height*sc);
+    img.getContext('2d').drawImage(bmp,0,0,img.width,img.height);
+    await loadFace();
+    let a;
+    try{await loadMatte();st('Removing the background precisely…');a=await matteModnet(img)}catch(e){console.warn('modnet failed',e);st('Removing the background…');a=await matteMP(img)}
+    // refine: gamma on edges to remove halo, keep hair soft
+    alpha=new Uint8ClampedArray(a.length);for(let i=0;i<a.length;i++){const v=a[i]/255;alpha[i]=255*Math.min(1,Math.max(0,(v-.06)/.88))}
+    fg=document.createElement('canvas');fg.width=img.width;fg.height=img.height;const fx=fg.getContext('2d');fx.drawImage(img,0,0);
+    const id=fx.getImageData(0,0,fg.width,fg.height),d=id.data;for(let i=0;i<alpha.length;i++)d[i*4+3]=alpha[i];fx.putImageData(id,0,0);
+    // face + crown from matte
+    const fr=det.detect(img).detections[0];
+    if(fr){const b=fr.boundingBox,cx=b.originX+b.width/2,chin=b.originY+b.height*1.02;let crown=b.originY;
+      const x0=Math.max(0,Math.round(cx-b.width*.3)),x1=Math.min(img.width-1,Math.round(cx+b.width*.3));
+      for(let y=Math.max(0,Math.round(b.originY-b.height*1.2));y<b.originY;y++){let n=0;for(let x=x0;x<=x1;x+=2)if(alpha[y*img.width+x]>140)n++;if(n>(x1-x0)/2*.25){crown=y;break}}
+      if(b.originY-crown<b.height*.15)crown=b.originY-b.height*.45;
+      face={cx,crown,chin,ok:true}}
+    else face={cx:img.width/2,crown:img.height*.12,chin:img.height*.55,ok:false};
+    off={x:0,y:0};$('zoom').value=1;$('moveY').value=0;$('light').value=1;
+    $('status').textContent=face.ok?'✅ Ready! Check it, adjust if needed, then download.':'⚠️ We couldn’t find the face clearly. Adjust the size and position yourself.';
+    $('work').hidden=false;draw();$('work').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(e){console.error(e);$('status').textContent='Something went wrong. Check your connection or try another photo.'}
+};
+
+function render(W,H){
+  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  g.fillStyle=bg;g.fillRect(0,0,W,H);if(!fg)return c;
+  const head=face.chin-face.crown,s=(H*size[8]/head)*(+$('zoom').value);
+  const top=H*(1-size[8])*.42;
+  const dx=W/2-face.cx*s+off.x*W,dy=top-face.crown*s+(+$('moveY').value)*H+off.y*H;
+  g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
+  const L=+$('light').value;if(L!==1&&'filter' in g)g.filter=`brightness(${L}) contrast(${1+(L-1)*.3})`;
+  g.drawImage(fg,dx,dy,fg.width*s,fg.height*s);g.filter='none';return c}
+function draw(){if(!fg)return;const r=render(size[4],size[5]),c=$('out');c.width=r.width;c.height=r.height;c.getContext('2d').drawImage(r,0,0);$('info').textContent=`${size[4]}×${size[5]} px · ${size[2]}×${size[3]} mm`}
+let drag=null;const cv=$('out');
+cv.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,ox:off.x,oy:off.y};cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!drag)return;const r=cv.getBoundingClientRect();off.x=drag.ox+(e.clientX-drag.x)/r.width;off.y=drag.oy+(e.clientY-drag.y)/r.height;draw()};
+cv.onpointerup=cv.onpointercancel=()=>drag=null;
+
+const toB=(c,q)=>new Promise(r=>c.toBlob(r,'image/jpeg',q));
+async function under(c,kb){if(!kb)return toB(c,.95);let lo=.4,hi=.97,best=null;
+  for(let i=0;i<8;i++){const q=(lo+hi)/2,b=await toB(c,q);if(b.size<=kb*1024){best=b;lo=q}else hi=q}
+  if(best)return best;for(let i=0;i<8;i++){const n=document.createElement('canvas');n.width=Math.round(c.width*.85);n.height=Math.round(c.height*.85);const g=n.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(c,0,0,n.width,n.height);c=n;const b=await toB(c,.85);if(b.size<=kb*1024)return b}return toB(c,.5)}
+function save(b,name){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();a.remove()}
+$('dl').onclick=async()=>{const b=await under($('out'),+$('kb').value||0);save(b,`photo-${size[2]}x${size[3]}mm.jpg`);$('info').textContent=`✅ ${size[4]}×${size[5]} px · ${Math.round(b.size/1024)} KB`};
+
+// print sheet at 300 dpi with cut lines
+async function sheet(Wmm,Hmm,name){
+  const dpi=300,px=mm=>Math.round(mm/25.4*dpi),W=px(Wmm),H=px(Hmm),pw=px(size[2]),ph=px(size[3]),gap=px(3),m=px(5);
+  const cols=Math.max(1,Math.floor((W-2*m+gap)/(pw+gap))),rows=Math.max(1,Math.floor((H-2*m+gap)/(ph+gap)));
+  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);
+  const one=render(pw,ph),ox=(W-(cols*pw+(cols-1)*gap))/2,oy=(H-(rows*ph+(rows-1)*gap))/2;
+  g.strokeStyle='#bbb';g.lineWidth=1;
+  for(let r=0;r<rows;r++)for(let k=0;k<cols;k++){const x=ox+k*(pw+gap),y=oy+r*(ph+gap);g.drawImage(one,x,y);g.strokeRect(x-.5,y-.5,pw+1,ph+1)}
+  save(await toB(c,.95),name);$('info').textContent=`✅ ${cols*rows} photos on the sheet`}
+$('sheet6').onclick=()=>fg&&sheet(101.6,152.4,`print-4x6in-${size[2]}x${size[3]}mm.jpg`);
+$('sheetA4').onclick=()=>fg&&sheet(210,297,`print-A4-${size[2]}x${size[3]}mm.jpg`);
+</script>
+</body>
+</html>

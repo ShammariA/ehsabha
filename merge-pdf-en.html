@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merge PDF files into one for free | Sheel Al-Laila</title>
+<meta name="description" content="Merge several PDFs into one for free from your phone, in the order you want. Your files never leave your device.">
+<link rel="icon" href="icon.png">
+<link rel="canonical" href="https://sheelapp.github.io/merge-pdf-en.html">
+<link rel="alternate" hreflang="ar" href="https://sheelapp.github.io/merge-pdf.html">
+<link rel="alternate" hreflang="en" href="https://sheelapp.github.io/merge-pdf-en.html">
+<link rel="alternate" hreflang="x-default" href="https://sheelapp.github.io/merge-pdf.html">
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="tools.css">
+</head>
+<body>
+<header><div class="wrap bar"><a class="logo" href="en.html">Sheel Al-Laila<small>We carry the load of your files</small></a><span class="nav"><a href="merge-pdf.html" class="back lang">عربي</a><a href="convert-en.html" class="back cv">⚡ Convert a file</a><a href="en.html" class="back">All tools</a></span></div></header>
+<main class="wrap">
+  <h1>Merge PDF files</h1>
+  <p class="lead">Choose PDFs, reorder them, and get one file. <strong>Your files never leave your device.</strong></p>
+  <div class="tool">
+    <label class="drop" for="file"><div><b>📄 Choose PDF files</b><br><span>Up to 80 files and 600 MB</span></div></label>
+    <input id="file" type="file" accept="application/pdf,.pdf" multiple hidden>
+    <div class="list" id="list"></div>
+    <button type="button" class="dl" id="go" hidden>⬇️ Merge & download</button>
+    <p class="msg" id="msg"></p>
+  </div>
+  <article>
+    <h2>How do I merge PDF files?</h2>
+    <p>Choose the files, reorder them with the arrows and press "Merge & download". You get one file with all pages in order.</p>
+    <h2>Is there a file limit?</h2>
+    <p>You can merge up to 80 files and 600 MB in total at once, free and without signing up. Very large files may take a while on older phones.</p>
+  </article>
+</main>
+<footer class="wrap">Sheel Al-Laila: free file tools · <a href="privacy-en.html">Privacy</a></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+let items=[];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('file').onchange=()=>{const add=[...$('file').files];$('file').value='';const all=items.concat(add);
+  if(all.length>80){$('msg').textContent='The limit is 80 files at a time.';return}if(all.reduce((a,f)=>a+f.size,0)>600*1024*1024){$('msg').textContent='The total size is over 600 MB.';return}
+  items=all;draw()};
+function draw(){
+  $('list').innerHTML=items.map((f,i)=>`<div class="it"><div class="pdf">PDF</div><span>${i+1}. ${esc(f.name)}</span><div class="mv"><button type="button" data-u="${i}" aria-label="Move up">▲</button><button type="button" data-d="${i}" aria-label="Move down">▼</button><button type="button" data-x="${i}" aria-label="Delete">×</button></div></div>`).join('');
+  $('go').hidden=items.length<2;$('msg').textContent=items.length===1?'Choose at least one more file.':'';
+}
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.x!=null)items.splice(+d.x,1);
+  if(d.u!=null&&+d.u>0)[items[+d.u-1],items[+d.u]]=[items[+d.u],items[+d.u-1]];
+  if(d.d!=null&&+d.d<items.length-1)[items[+d.d+1],items[+d.d]]=[items[+d.d],items[+d.d+1]];
+  draw()};
+$('go').onclick=async()=>{
+  if(!window.PDFLib){$('msg').textContent='The tool didn’t load. Check your connection and refresh the page.';return}
+  $('go').disabled=true;$('msg').textContent='Merging…';
+  try{
+    const out=await PDFLib.PDFDocument.create();
+    for(const f of items){const src=await PDFLib.PDFDocument.load(await f.arrayBuffer(),{ignoreEncryption:true});const pages=await out.copyPages(src,src.getPageIndices());pages.forEach(p=>out.addPage(p))}
+    const blob=new Blob([await out.save()],{type:'application/pdf'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='merged.pdf';document.body.append(a);a.click();a.remove();
+    $('msg').textContent=`✅ Ready: ${out.getPageCount()} pages · ${Math.round(blob.size/1024)} KB`;
+  }catch(e){console.error(e);$('msg').textContent='We couldn’t open one of the files. It may be password-protected.'}
+  $('go').disabled=false};
+}
+</script>
+</body>
+</html>

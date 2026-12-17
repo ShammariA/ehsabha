@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compress a PDF for free | Sheel Al-Laila</title>
+<meta name="description" content="Shrink a PDF for government and university uploads, free and from your phone. Great for scanned documents and photos. Your file never leaves your device.">
+<link rel="icon" href="icon.png">
+<link rel="canonical" href="https://sheelapp.github.io/compress-pdf-en.html">
+<link rel="alternate" hreflang="ar" href="https://sheelapp.github.io/compress-pdf.html">
+<link rel="alternate" hreflang="en" href="https://sheelapp.github.io/compress-pdf-en.html">
+<link rel="alternate" hreflang="x-default" href="https://sheelapp.github.io/compress-pdf.html">
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="tools.css">
+</head>
+<body>
+<header><div class="wrap bar"><a class="logo" href="en.html">Sheel Al-Laila<small>We carry the load of your files</small></a><span class="nav"><a href="compress-pdf.html" class="back lang">عربي</a><a href="convert-en.html" class="back cv">⚡ Convert a file</a><a href="en.html" class="back">All tools</a></span></div></header>
+<main class="wrap">
+  <h1>Compress a PDF</h1>
+  <p class="lead">Shrink a PDF so the website accepts it. <strong>Your file never leaves your device.</strong></p>
+  <div class="tool">
+    <label class="drop" for="file"><div><b>📄 Choose a PDF</b><br><span>Scanned document or photos · up to 300 MB</span></div></label>
+    <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+    <div class="two" id="opts" hidden>
+      <div><label for="lvl">Compression level</label><select id="lvl"><option value="1.6,0.7">Light (high quality)</option><option value="1.3,0.55" selected>Medium</option><option value="1,0.4">Strong (smallest size)</option></select></div>
+      <div><label>File</label><p class="msg" id="name" style="margin:10px 0 0"></p></div>
+    </div>
+    <button type="button" class="dl" id="go" hidden>🗜️ Compress & download</button>
+    <p class="msg" id="msg"></p>
+  </div>
+  <p class="small">The tool turns each page into a compressed image, so text can’t be copied afterwards. Ideal for scanned documents and photos.</p>
+  <article>
+    <h2>How do I make a PDF smaller?</h2>
+    <p>Choose the file and compression level, then press "Compress & download". Still too big? Try "Strong".</p>
+    <h2>Why is my file so big?</h2>
+    <p>Usually because it was scanned at high quality. Compression lowers the quality a little without affecting readability.</p>
+  </article>
+</main>
+<footer class="wrap">Sheel Al-Laila: free file tools · <a href="privacy-en.html">Privacy</a></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+let file=null;
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+$('file').onchange=()=>{file=$('file').files[0]||null;if(file&&file.size>300*1024*1024){$('msg').textContent='The file is larger than 300 MB.';file=null}$('opts').hidden=!file;$('go').hidden=!file;$('name').textContent=file?`${file.name} · ${Math.round(file.size/1024)} KB`:'';$('msg').textContent=''};
+$('go').onclick=async()=>{
+  if(!window.PDFLib||!window.pdfjsLib){$('msg').textContent='The tool didn’t load. Check your connection and refresh the page.';return}
+  $('go').disabled=true;
+  try{
+    const [scale,q]=$('lvl').value.split(',').map(Number);
+    const src=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
+    const out=await PDFLib.PDFDocument.create();
+    for(let i=1;i<=src.numPages;i++){
+      $('msg').textContent=`Compressing… page ${i} from ${src.numPages}`;
+      const pg=await src.getPage(i),vp1=pg.getViewport({scale:1}),vp=pg.getViewport({scale});
+      const c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
+      await pg.render({canvasContext:g,viewport:vp}).promise;
+      const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',q));const im=await out.embedJpg(new Uint8Array(await blob.arrayBuffer()));
+      const p=out.addPage([vp1.width,vp1.height]);p.drawImage(im,{x:0,y:0,width:vp1.width,height:vp1.height});
+    }
+    const res=new Blob([await out.save()],{type:'application/pdf'});
+    if(res.size>=file.size){$('msg').textContent='This file is already compressed. Try "Strong".';}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(res);a.download=file.name.replace(/\.pdf$/i,'')+'-small.pdf';document.body.append(a);a.click();a.remove();
+      $('msg').textContent=`✅ From ${Math.round(file.size/1024)} KB to ${Math.round(res.size/1024)} KB`}
+  }catch(e){console.error(e);$('msg').textContent='We couldn’t open the file. It may be password-protected.'}
+  $('go').disabled=false};
+}
+</script>
+</body>
+</html>

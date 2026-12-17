@@ -7,6 +7,9 @@
 <meta name="description" content="اختر من وش إلى وش وحط ملفك: JPG، PNG، HEIC، SVG، ICO، PDF، Word، Excel، CSV، JSON، MP4، MOV، MP3، WAV، SRT وغيرها. أكثر من 60 تحويل مجاناً، وملفاتك ما تطلع من جهازك.">
 <link rel="icon" href="icon.png">
 <link rel="canonical" href="https://sheelapp.github.io/convert.html">
+<link rel="alternate" hreflang="ar" href="https://sheelapp.github.io/convert.html">
+<link rel="alternate" hreflang="en" href="https://sheelapp.github.io/convert-en.html">
+<link rel="alternate" hreflang="x-default" href="https://sheelapp.github.io/convert.html">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="tools.css">
 <style>
@@ -27,7 +30,7 @@
 </style>
 </head>
 <body>
-<header><div class="wrap bar"><a class="logo" href="./">شيل الليلة<small>نشيل عنك حمل الملفات</small></a><span class="nav"><a href="convert.html" class="back cv">⚡ تحويل ملف</a><a href="./" class="back">كل الأدوات</a></span></div></header>
+<header><div class="wrap bar"><a class="logo" href="./">شيل الليلة<small>نشيل عنك حمل الملفات</small></a><span class="nav"><a href="convert-en.html" class="back lang">EN</a><a href="convert.html" class="back cv">⚡ تحويل ملف</a><a href="./" class="back">كل الأدوات</a></span></div></header>
 <main class="wrap">
   <h1>تحويل ملف</h1>
   <p class="lead">اختر <strong>من</strong> وش <strong>إلى</strong> وش، وحط ملفك. أو حط الملف على طول ونعرف نوعه بنفسنا. <strong>ملفاتك ما تطلع من جهازك.</strong></p>
@@ -170,7 +173,7 @@ async function pdfText(f){const d=await pdfDoc(f),pages=[];for(let i=1;i<=d.numP
   if(!pages.flat().length)throw new Error('empty');return pages}
 
 // ---------- documents ----------
-const pageHtml=(body,title)=>`<!DOCTYPE html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><style>body{font-family:Arial,sans-serif;max-width:800px;margin:auto;padding:24px;line-height:1.8}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}img{max-width:100%}</style></head><body>\n${body}\n</body></html>`;
+const pageHtml=(body,title)=>`<!DOCTYPE html>\n<html dir="auto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><style>body{font-family:Arial,sans-serif;max-width:800px;margin:auto;padding:24px;line-height:1.8}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}img{max-width:100%}</style></head><body>\n${body}\n</body></html>`;
 async function clean(html){await L.purify();return DOMPurify.sanitize(html,{FORBID_TAGS:['script','style','iframe','form','input','object','embed']})}
 async function docxHtml(f){await L.mammoth();return(await mammoth.convertToHtml({arrayBuffer:await f.arrayBuffer()},{convertImage:mammoth.images.imgElement(i=>i.read('base64').then(b=>({src:`data:${i.contentType};base64,${b}`})))})).value}
 async function htmlOf(f){const k=kindOf(f);if(k==='docx')return docxHtml(f);if(k==='md'){await L.marked();return clean(marked.parse(await f.text()))}
@@ -183,8 +186,8 @@ function mdOfHtml(h){const d=document.createElement('div');d.innerHTML=h;const o
     else if(t==='TABLE'){const rows=[...e.rows].map(r=>'| '+[...r.cells].map(c=>c.textContent.trim()).join(' | ')+' |');if(rows.length){rows.splice(1,0,'|'+' --- |'.repeat(e.rows[0].cells.length))}out.push(rows.join('\n'))}else out.push(inl(e))}
   return out.filter(Boolean).join('\n\n')}
 async function htmlToPdf(html,name){await Promise.all([L.h2c(),L.pdflib()]);
-  const PW=794,PH=1123,PAD=64,box=document.createElement('div');box.dir='rtl';
-  box.style.cssText=`position:fixed;left:-10000px;top:0;width:${PW}px;padding:${PAD}px;background:#fff;color:#111;font:16px/1.8 Arial,"Noto Naskh Arabic",sans-serif;text-align:right`;
+  const PW=794,PH=1123,PAD=64,box=document.createElement('div');box.dir=/[\u0600-\u06FF]/.test(html.replace(/<[^>]+>/g,''))?'rtl':'ltr';
+  box.style.cssText=`position:fixed;left:-10000px;top:0;width:${PW}px;padding:${PAD}px;background:#fff;color:#111;font:16px/1.8 Arial,"Noto Naskh Arabic",sans-serif;text-align:start`;
   box.innerHTML=html;box.querySelectorAll('img').forEach(i=>i.style.maxWidth='100%');box.querySelectorAll('table').forEach(t=>{t.style.borderCollapse='collapse';t.style.fontSize='12px';t.style.maxWidth='100%';t.querySelectorAll('td,th').forEach(c=>{c.style.border='1px solid #999';c.style.padding='3px 5px'})});
   document.body.append(box);await new Promise(r=>setTimeout(r,80));
   const total=box.scrollHeight,breaks=[0];let start=0;const blocks=[...box.querySelectorAll(':scope > *, :scope tr')].map(e=>[e.offsetTop+(e.tagName==='TR'?e.closest('table').offsetTop:0),0]).map(([t])=>t).sort((a,b)=>a-b);
@@ -197,7 +200,7 @@ async function htmlToPdf(html,name){await Promise.all([L.h2c(),L.pdflib()]);
     const im=await doc.embedJpg(new Uint8Array(await (await toBlob(c,'image/jpeg',.9)).arrayBuffer()));doc.addPage([595.28,841.89]).drawImage(im,{x:0,y:0,width:595.28,height:841.89})}
   return[[name+'.pdf',new Blob([await doc.save()],{type:'application/pdf'})]]}
 async function linesToDocx(pages,name){await L.docx();const D=window.docx,ch=[];
-  pages.forEach((lines,pi)=>lines.forEach((l,li)=>ch.push(new D.Paragraph({bidirectional:true,alignment:D.AlignmentType.RIGHT,pageBreakBefore:pi>0&&li===0,children:[new D.TextRun({text:l,rightToLeft:true,font:'Arial'})]}))));
+  pages.forEach((lines,pi)=>lines.forEach((l,li)=>{const r=/[\u0600-\u06FF]/.test(l);ch.push(new D.Paragraph({bidirectional:r,alignment:r?D.AlignmentType.RIGHT:D.AlignmentType.LEFT,pageBreakBefore:pi>0&&li===0,children:[new D.TextRun({text:l,rightToLeft:r,font:'Arial'})]}))}));
   if(!ch.length)ch.push(new D.Paragraph(''));return[[name+'.docx',await D.Packer.toBlob(new D.Document({styles:{default:{document:{run:{font:'Arial',size:24}}}},sections:[{children:ch}]}))]]}
 async function htmlToDocx(html,name){const d=document.createElement('div');d.innerHTML=html;const lines=[];
   for(const e of d.querySelectorAll('h1,h2,h3,h4,p,li,tr'))lines.push(e.tagName==='TR'?[...e.cells].map(c=>c.textContent.trim()).join('  |  '):e.textContent.trim());return linesToDocx([lines.filter(Boolean)],name)}

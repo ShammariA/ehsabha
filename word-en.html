@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit Word documents online free from your phone | Sheel Al-Laila</title>
+<meta name="description" content="Open and edit a Word file on your phone or computer for free, no software needed: bold, headings, lists, and save as Word or PDF. Your file never leaves your device.">
+<link rel="icon" href="icon.png">
+<link rel="canonical" href="https://sheelapp.github.io/word-en.html">
+<link rel="alternate" hreflang="ar" href="https://sheelapp.github.io/word.html">
+<link rel="alternate" hreflang="en" href="https://sheelapp.github.io/word-en.html">
+<link rel="alternate" hreflang="x-default" href="https://sheelapp.github.io/word.html">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="tools.css">
+<style>
+.bar2{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:0;z-index:5;background:var(--card);padding:8px 0;border-bottom:1px solid var(--line)}
+.bar2 button,.bar2 select{min-height:40px;font-size:15px;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);padding:0 10px;width:auto}
+.bar2 .sep{width:1px;background:var(--line);margin:0 2px}
+.paper{background:#fff;color:#111;max-width:794px;margin:14px auto 0;min-height:60vh;padding:56px 60px;box-shadow:0 6px 30px rgba(0,0,0,.18);border-radius:4px;font:16px/1.8 "Noto Naskh Arabic","Times New Roman",serif;outline:none;overflow-wrap:anywhere}
+@media(max-width:600px){.paper{padding:28px 20px}}
+.paper table{border-collapse:collapse}.paper td,.paper th{border:1px solid #999;padding:4px 8px}
+.paper img{max-width:100%}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px;margin-top:14px}
+.acts button{min-height:48px}
+.gold{background:var(--gold);color:#1b120c}
+.plain{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
+@media print{body *{visibility:hidden}.paper,.paper *{visibility:visible}.paper{position:absolute;inset:0;box-shadow:none;margin:0;padding:0;max-width:none}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header><div class="wrap bar"><a class="logo" href="en.html">Sheel Al-Laila<small>We carry the load of your files</small></a><span class="nav"><a href="word.html" class="back lang">عربي</a><a href="convert-en.html" class="back cv">⚡ Convert a file</a><a href="en.html" class="back">All tools</a></span></div></header>
+<main class="wrap">
+  <h1>Edit a Word file</h1>
+  <p class="lead">Open a Word file and edit it on your phone, or start a new document, then save as Word or PDF. <strong>Your file never leaves your device.</strong></p>
+  <div class="tool">
+    <div class="acts">
+      <label class="drop" for="file" style="padding:14px"><div><b>📂 Open a Word file</b><br><span>.docx · up to 50 MB</span></div></label>
+      <button type="button" class="plain" id="new">📝 New document</button>
+    </div>
+    <input id="file" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+    <p class="msg" id="msg"></p>
+    <div id="ed" hidden>
+      <div class="bar2" role="toolbar" aria-label="Formatting tools">
+        <select id="blk" aria-label="Paragraph style"><option value="p">Normal text</option><option value="h1">Large heading</option><option value="h2">Heading</option><option value="h3">Small heading</option></select>
+        <button type="button" data-c="bold" title="Bold"><b>B</b></button>
+        <button type="button" data-c="italic" title="Italic"><i>I</i></button>
+        <button type="button" data-c="underline" title="Underline"><u>U</u></button>
+        <span class="sep"></span>
+        <button type="button" data-c="insertUnorderedList" title="Bulleted list">• List</button>
+        <button type="button" data-c="insertOrderedList" title="Numbered list">1. List</button>
+        <span class="sep"></span>
+        <button type="button" data-c="justifyRight" title="Right">⇥</button>
+        <button type="button" data-c="justifyCenter" title="Centre">≡</button>
+        <button type="button" data-c="justifyLeft" title="Left">⇤</button>
+        <span class="sep"></span>
+        <select id="fs" aria-label="Font size"><option value="">Font size</option><option value="2">Small</option><option value="3">Normal</option><option value="5">Large</option><option value="6">Extra large</option></select>
+        <button type="button" data-c="undo" title="Undo">↶</button>
+        <button type="button" data-c="redo" title="Redo">↷</button>
+      </div>
+      <div class="paper" id="paper" contenteditable="true" dir="auto" spellcheck="true"></div>
+      <div class="acts">
+        <button type="button" class="dl" id="saveDocx" style="margin:0">⬇️ Save Word</button>
+        <button type="button" class="gold" id="savePdf">📄 Save PDF</button>
+        <button type="button" class="plain" id="copy">📋 Copy text</button>
+      </div>
+      <p class="msg" id="msg2"></p>
+    </div>
+  </div>
+  <p class="small">The tool keeps text, headings, lists, tables and images. Very complex layouts (like text boxes and drawings) may change.</p>
+  <article>
+    <h2>How do I edit a Word file on my phone?</h2>
+    <p>Tap "Open a Word file" and choose it. Edit the document however you like, then tap "Save Word" or "Save PDF".</p>
+    <h2>How do I convert Word to PDF?</h2>
+    <p>Open the file, tap "Save PDF" and choose "Save as PDF" in the print window.</p>
+  </article>
+</main>
+<footer class="wrap">Sheel Al-Laila: free file tools · <a href="privacy-en.html">Privacy</a></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+let name='document';
+const open=html=>{$('paper').innerHTML=window.DOMPurify?DOMPurify.sanitize(html,{FORBID_TAGS:['script','style','iframe','form','input']}):html;$('ed').hidden=false;$('paper').focus();$('ed').scrollIntoView({behavior:'smooth'})};
+$('new').onclick=()=>{name='document';open('<h1>Document title</h1><p>Start writing here…</p>')};
+$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;
+  if(f.size>50*1024*1024){$('msg').textContent='The file is larger than 50 MB.';return}
+  if(!/\.docx$/i.test(f.name)){$('msg').textContent='The tool opens .docx files only. If yours is an old .doc, save it as .docx in Word first.';return}
+  if(!window.mammoth){$('msg').textContent='The tool didn’t load. Check your connection and refresh the page.';return}
+  $('msg').textContent='Opening the file…';name=f.name.replace(/\.docx$/i,'');
+  try{const r=await mammoth.convertToHtml({arrayBuffer:await f.arrayBuffer()},{convertImage:mammoth.images.imgElement(i=>i.read('base64').then(b=>({src:`data:${i.contentType};base64,${b}`})))});
+    open(r.value||'<p></p>');$('msg').textContent=`✅ Opened: ${f.name}`}catch(e){console.error(e);$('msg').textContent='We couldn’t open the file. It may be damaged or protected.'}};
+document.querySelector('.bar2').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.execCommand(b.dataset.c);$('paper').focus()};
+$('blk').onchange=e=>{document.execCommand('formatBlock',false,e.target.value);e.target.value='p';$('paper').focus()};
+$('fs').onchange=e=>{if(e.target.value)document.execCommand('fontSize',false,e.target.value);e.target.value='';$('paper').focus()};
+function docHtml(){return `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>body{font-family:'Times New Roman',serif;font-size:14pt;direction:rtl;text-align:right}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px}</style></head><body dir="rtl">${$('paper').innerHTML}</body></html>`}
+function save(blob,n){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=n;document.body.append(a);a.click();a.remove()}
+function toDocx(){const D=window.docx,A=D.AlignmentType;
+  const SZ={1:16,2:20,3:24,4:28,5:36,6:48,7:64};
+  const RTL=/[\u0600-\u06FF]/;const rtl=el=>RTL.test(el.textContent||'');const al=el=>{const t=(el.style&&el.style.textAlign)||el.getAttribute&&el.getAttribute('align')||'';return t==='center'?A.CENTER:t==='left'?A.LEFT:t==='right'?A.RIGHT:t==='justify'?A.JUSTIFIED:(rtl(el)?A.RIGHT:A.LEFT)};
+  function runs(n,f){const out=[];for(const c of n.childNodes){
+    if(c.nodeType===3){if(c.textContent)out.push(new D.TextRun({text:c.textContent,bold:f.b,italics:f.i,underline:f.u?{}:undefined,size:f.s,rightToLeft:RTL.test(c.textContent),font:'Arial'}));continue}
+    if(c.nodeType!==1)continue;const t=c.tagName.toLowerCase(),g={...f};
+    if(t==='br'){out.push(new D.TextRun({break:1}));continue}
+    if(t==='img'&&/^data:image\/(png|jpe?g|gif|bmp)/.test(c.src)){try{const bin=atob(c.src.split(',')[1]),u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);
+      const w=Math.min(600,c.naturalWidth||400),h=Math.round(w*((c.naturalHeight||300)/(c.naturalWidth||400)));out.push(new D.ImageRun({data:u,transformation:{width:w,height:h}}))}catch(e){}continue}
+    if(t==='b'||t==='strong'||/bold|[6-9]00/.test(c.style.fontWeight))g.b=true;
+    if(t==='i'||t==='em'||c.style.fontStyle==='italic')g.i=true;
+    if(t==='u'||/underline/.test(c.style.textDecoration))g.u=true;
+    if(t==='font'&&c.getAttribute('size'))g.s=SZ[c.getAttribute('size')];
+    out.push(...runs(c,g))}return out}
+  function blocks(root){const out=[];let loose=[];
+    const flush=()=>{if(loose.length){out.push(new D.Paragraph({bidirectional:true,alignment:A.RIGHT,children:loose}));loose=[]}};
+    for(const c of root.childNodes){
+      if(c.nodeType===3||(c.nodeType===1&&/^(b|strong|i|em|u|span|font|a|br|img)$/i.test(c.tagName))){const w=document.createElement('span');w.append(c.cloneNode(true));loose.push(...runs(w,{}));continue}
+      if(c.nodeType!==1)continue;flush();const t=c.tagName.toLowerCase();
+      if(/^h[1-6]$/.test(t)){out.push(new D.Paragraph({bidirectional:rtl(c),alignment:al(c),heading:D.HeadingLevel['HEADING_'+Math.min(3,+t[1])],children:runs(c,{})}))}
+      else if(t==='ul'||t==='ol'){for(const li of c.children)out.push(new D.Paragraph({bidirectional:rtl(li),alignment:al(li),children:runs(li,{}),...(t==='ul'?{bullet:{level:0}}:{numbering:{reference:'num',level:0}})}))}
+      else if(t==='table'){const rows=[...c.rows].map(r=>new D.TableRow({children:[...r.cells].map(td=>new D.TableCell({children:(()=>{const b=blocks(td);return b.length?b:[new D.Paragraph('')]})()}))}));
+        if(rows.length)out.push(new D.Table({rows,visuallyRightToLeft:rtl(c),width:{size:100,type:D.WidthType.PERCENTAGE}}))}
+      else if(t==='div'&&c.querySelector('p,h1,h2,h3,ul,ol,table,div')){out.push(...blocks(c))}
+      else out.push(new D.Paragraph({bidirectional:rtl(c),alignment:al(c),children:runs(c,{})}))}
+    flush();return out}
+  const doc=new D.Document({creator:'Sheel Al-Laila',styles:{default:{document:{run:{font:'Arial',size:24,rightToLeft:true},paragraph:{spacing:{after:120}}}}},
+    numbering:{config:[{reference:'num',levels:[{level:0,format:D.LevelFormat.DECIMAL,text:'%1.',alignment:A.START}]}]},
+    sections:[{properties:{},children:blocks($('paper'))}]});
+  return D.Packer.toBlob(doc)}
+$('saveDocx').onclick=async()=>{
+  try{if(!window.docx)throw new Error('lib');save(await toDocx(),name+'-edited.docx');$('msg2').textContent='✅ Word file saved'}
+  catch(e){console.error(e);save(new Blob(['\ufeff'+docHtml()],{type:'application/msword'}),name+'-edited.doc');$('msg2').textContent='✅ Saved as .doc'}};
+$('savePdf').onclick=()=>{$('msg2').textContent='Choose "Save as PDF" in the print window.';try{window.print()}catch(e){$('msg2').textContent='The browser blocked printing.'}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('paper').innerText);$('msg2').textContent='✅ Text copied'}catch(e){}};
+}
+</script>
+</body>
+</html>

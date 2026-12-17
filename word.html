@@ -7,6 +7,9 @@
 <meta name="description" content="افتح ملف Word وعدّله من الجوال أو الكمبيوتر مجاناً بدون برامج: كتابة عربي، خط عريض، عناوين، قوائم، وحفظ كملف Word أو PDF. ملفك ما يطلع من جهازك.">
 <link rel="icon" href="icon.png">
 <link rel="canonical" href="https://sheelapp.github.io/word.html">
+<link rel="alternate" hreflang="ar" href="https://sheelapp.github.io/word.html">
+<link rel="alternate" hreflang="en" href="https://sheelapp.github.io/word-en.html">
+<link rel="alternate" hreflang="x-default" href="https://sheelapp.github.io/word.html">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="tools.css">
 <style>
@@ -26,7 +29,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
-<header><div class="wrap bar"><a class="logo" href="./">شيل الليلة<small>نشيل عنك حمل الملفات</small></a><span class="nav"><a href="convert.html" class="back cv">⚡ تحويل ملف</a><a href="./" class="back">كل الأدوات</a></span></div></header>
+<header><div class="wrap bar"><a class="logo" href="./">شيل الليلة<small>نشيل عنك حمل الملفات</small></a><span class="nav"><a href="word-en.html" class="back lang">EN</a><a href="convert.html" class="back cv">⚡ تحويل ملف</a><a href="./" class="back">كل الأدوات</a></span></div></header>
 <main class="wrap">
   <h1>تعديل ملف Word</h1>
   <p class="lead">افتح ملف Word وعدّله من جوالك، أو ابدأ مستند جديد، واحفظه Word أو PDF. <strong>ملفك ما يطلع من جهازك.</strong></p>
@@ -55,7 +58,7 @@
         <button type="button" data-c="undo" title="تراجع">↶</button>
         <button type="button" data-c="redo" title="إعادة">↷</button>
       </div>
-      <div class="paper" id="paper" contenteditable="true" dir="rtl" spellcheck="true"></div>
+      <div class="paper" id="paper" contenteditable="true" dir="auto" spellcheck="true"></div>
       <div class="acts">
         <button type="button" class="dl" id="saveDocx" style="margin:0">⬇️ حفظ Word</button>
         <button type="button" class="gold" id="savePdf">📄 حفظ PDF</button>
@@ -96,9 +99,9 @@ function docHtml(){return `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta 
 function save(blob,n){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=n;document.body.append(a);a.click();a.remove()}
 function toDocx(){const D=window.docx,A=D.AlignmentType;
   const SZ={1:16,2:20,3:24,4:28,5:36,6:48,7:64};
-  const al=el=>{const t=(el.style&&el.style.textAlign)||el.getAttribute&&el.getAttribute('align')||'';return t==='center'?A.CENTER:t==='left'?A.LEFT:t==='justify'?A.JUSTIFIED:A.RIGHT};
+  const RTL=/[\u0600-\u06FF]/;const rtl=el=>RTL.test(el.textContent||'');const al=el=>{const t=(el.style&&el.style.textAlign)||el.getAttribute&&el.getAttribute('align')||'';return t==='center'?A.CENTER:t==='left'?A.LEFT:t==='right'?A.RIGHT:t==='justify'?A.JUSTIFIED:(rtl(el)?A.RIGHT:A.LEFT)};
   function runs(n,f){const out=[];for(const c of n.childNodes){
-    if(c.nodeType===3){if(c.textContent)out.push(new D.TextRun({text:c.textContent,bold:f.b,italics:f.i,underline:f.u?{}:undefined,size:f.s,rightToLeft:true,font:'Arial'}));continue}
+    if(c.nodeType===3){if(c.textContent)out.push(new D.TextRun({text:c.textContent,bold:f.b,italics:f.i,underline:f.u?{}:undefined,size:f.s,rightToLeft:RTL.test(c.textContent),font:'Arial'}));continue}
     if(c.nodeType!==1)continue;const t=c.tagName.toLowerCase(),g={...f};
     if(t==='br'){out.push(new D.TextRun({break:1}));continue}
     if(t==='img'&&/^data:image\/(png|jpe?g|gif|bmp)/.test(c.src)){try{const bin=atob(c.src.split(',')[1]),u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);
@@ -113,12 +116,12 @@ function toDocx(){const D=window.docx,A=D.AlignmentType;
     for(const c of root.childNodes){
       if(c.nodeType===3||(c.nodeType===1&&/^(b|strong|i|em|u|span|font|a|br|img)$/i.test(c.tagName))){const w=document.createElement('span');w.append(c.cloneNode(true));loose.push(...runs(w,{}));continue}
       if(c.nodeType!==1)continue;flush();const t=c.tagName.toLowerCase();
-      if(/^h[1-6]$/.test(t)){out.push(new D.Paragraph({bidirectional:true,alignment:al(c),heading:D.HeadingLevel['HEADING_'+Math.min(3,+t[1])],children:runs(c,{})}))}
-      else if(t==='ul'||t==='ol'){for(const li of c.children)out.push(new D.Paragraph({bidirectional:true,alignment:al(li),children:runs(li,{}),...(t==='ul'?{bullet:{level:0}}:{numbering:{reference:'num',level:0}})}))}
+      if(/^h[1-6]$/.test(t)){out.push(new D.Paragraph({bidirectional:rtl(c),alignment:al(c),heading:D.HeadingLevel['HEADING_'+Math.min(3,+t[1])],children:runs(c,{})}))}
+      else if(t==='ul'||t==='ol'){for(const li of c.children)out.push(new D.Paragraph({bidirectional:rtl(li),alignment:al(li),children:runs(li,{}),...(t==='ul'?{bullet:{level:0}}:{numbering:{reference:'num',level:0}})}))}
       else if(t==='table'){const rows=[...c.rows].map(r=>new D.TableRow({children:[...r.cells].map(td=>new D.TableCell({children:(()=>{const b=blocks(td);return b.length?b:[new D.Paragraph('')]})()}))}));
-        if(rows.length)out.push(new D.Table({rows,visuallyRightToLeft:true,width:{size:100,type:D.WidthType.PERCENTAGE}}))}
+        if(rows.length)out.push(new D.Table({rows,visuallyRightToLeft:rtl(c),width:{size:100,type:D.WidthType.PERCENTAGE}}))}
       else if(t==='div'&&c.querySelector('p,h1,h2,h3,ul,ol,table,div')){out.push(...blocks(c))}
-      else out.push(new D.Paragraph({bidirectional:true,alignment:al(c),children:runs(c,{})}))}
+      else out.push(new D.Paragraph({bidirectional:rtl(c),alignment:al(c),children:runs(c,{})}))}
     flush();return out}
   const doc=new D.Document({creator:'شيل الليلة',styles:{default:{document:{run:{font:'Arial',size:24,rightToLeft:true},paragraph:{spacing:{after:120}}}}},
     numbering:{config:[{reference:'num',levels:[{level:0,format:D.LevelFormat.DECIMAL,text:'%1.',alignment:A.START}]}]},
