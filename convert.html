@@ -112,9 +112,9 @@ $('from').onchange=()=>setFrom($('from').value);
 $('to').onchange=()=>{target=$('to').value;draw()};
 const POP=[['heic','jpg'],['pdf','jpg'],['jpg','pdf'],['docx','pdf'],['pdf','docx'],['png','jpg'],['mov','mp4'],['mp4','mp3'],['xlsx','csv'],['csv','xlsx'],['png','ico'],['svg','png'],['wav','mp3'],['srt','vtt']];
 const lab=e=>FROM.find(f=>f[0]===e)?.[1].replace(/ \(.*\)/,'')||e.toUpperCase();
-$('pop').innerHTML=POP.map(([a,b])=>`<button type="button" data-a="${a}" data-b="${b}">${lab(a)} ← ${b.toUpperCase()}</button>`).join('');
+$('pop').innerHTML=POP.map(([a,b])=>`<button type="button" data-a="${a}" data-b="${b}">${lab(a)} إلى ${b==='docx'?'Word':b.toUpperCase()}</button>`).join('');
 $('pop').onclick=e=>{const b=e.target.closest('button');if(!b)return;setFrom(b.dataset.a);target=b.dataset.b;$('to').value=target;draw();$('zone').scrollIntoView({behavior:'smooth',block:'center'})};
-$('allf').textContent=Object.values(KINDS).map(k=>`${k[0]}: ${k[1].map(x=>x.toUpperCase()).join('، ')} ← ${k[2].map(t=>t[1]).join('، ')}`).join(' · ');
+$('allf').textContent=Object.values(KINDS).map(k=>`${k[0]}: ${k[1].map(x=>x.toUpperCase()).join('، ')}، وتتحول إلى ${k[2].map(t=>t[1]).join('، ')}`).join(' · ');
 setFrom('auto');
 
 function take(list){const add=[...list];if(!add.length)return;$('msg').textContent='';
