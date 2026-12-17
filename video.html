@@ -153,7 +153,7 @@ $('go').onclick=async()=>{if(!file)return;stopped=false;$('go').disabled=true;$(
     try{await ff.unmount('/in');await ff.deleteDir('/in')}catch(e){}
     const blob=new Blob([data.buffer],{type:job.type}),url=URL.createObjectURL(blob),name=file.name.replace(/\.[^.]+$/,'')+(mode==='c'?'-small':'')+'.'+job.out.split('.').pop();
     const pct=Math.round((1-blob.size/file.size)*100);
-    $('out').innerHTML=`<div class="res"><div>${mode==='c'?'الحجم صار':'تم التحويل'}: <b>${fmtMB(blob.size)}</b>${mode==='c'&&pct>0?` <span>(أصغر بـ ${pct}%)</span>`:''}</div><div class="msg" style="color:#cfc6b8">قبل: ${fmtMB(file.size)} · الوقت: ${fmtT((performance.now()-t0)/1000)}</div><button type="button" class="dl" id="save" style="margin:0">⬇️ حمّل ${name.split('.').pop().toUpperCase()}</button></div>`;
+    $('out').innerHTML=`<div class="res"><div>${mode==='c'?'الحجم صار':'تم التحويل'}: <b>${fmtMB(blob.size)}</b>${mode==='c'&&pct>0?` <span>(أصغر بـ ${pct}%)</span>`:''}</div>${mode==='c'&&pct<=0?'<div style="color:#e7cf93">⚠️ الفيديو أصلاً مضغوط. جرب "قوي" أو دقة أقل.</div>':''}<div class="msg" style="color:#cfc6b8">قبل: ${fmtMB(file.size)} · الوقت: ${fmtT((performance.now()-t0)/1000)}</div><button type="button" class="dl" id="save" style="margin:0">⬇️ حمّل ${name.split('.').pop().toUpperCase()}</button></div>`;
     $('save').onclick=()=>{const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove()};
     $('bar').style.width='100%';$('pmsg').textContent='✅ خلص';
   }catch(e){console.error(e);$('pmsg').textContent=stopped?'انوقف.':'صار خطأ. ممكن الفيديو كبير على ذاكرة الجهاز، جرب دقة أقل أو استخدم الكمبيوتر.';
