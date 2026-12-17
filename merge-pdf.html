@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دمج ملفات PDF في ملف واحد مجاناً | احسبها</title>
+<meta name="description" content="ادمج أكثر من ملف PDF في ملف واحد مجاناً من الجوال، ورتبها بالترتيب اللي تبيه. ملفاتك ما تطلع من جهازك.">
+<link rel="icon" href="icon.png">
+<link rel="canonical" href="https://shammaria.github.io/ehsabha/merge-pdf.html">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="tools.css">
+</head>
+<body>
+<header><div class="wrap bar"><a class="logo" href="./">احسبها</a><a href="./" class="back">كل الأدوات</a></div></header>
+<main class="wrap">
+  <h1>دمج ملفات PDF</h1>
+  <p class="lead">اختر ملفات PDF، رتبها، وتطلع لك في ملف واحد. <strong>ملفاتك ما تطلع من جهازك.</strong></p>
+  <div class="tool">
+    <label class="drop" for="file"><div><b>📄 اختر ملفات PDF</b><br><span>تقدر تختار أكثر من ملف</span></div></label>
+    <input id="file" type="file" accept="application/pdf,.pdf" multiple hidden>
+    <div class="list" id="list"></div>
+    <button type="button" class="dl" id="go" hidden>⬇️ ادمج وحمّل</button>
+    <p class="msg" id="msg"></p>
+  </div>
+  <article>
+    <h2>كيف أدمج ملفات PDF؟</h2>
+    <p>اختر الملفات، ورتبها بالأسهم، واضغط "ادمج وحمّل". يطلع لك ملف واحد فيه كل الصفحات بالترتيب.</p>
+    <h2>هل فيه حد لعدد الملفات؟</h2>
+    <p>لا. بس الملفات الكبيرة جداً ممكن تاخذ وقت على الجوالات القديمة.</p>
+  </article>
+</main>
+<footer class="wrap">احسبها: أدوات عربية مجانية · <a href="privacy.html">الخصوصية</a></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+let items=[];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('file').onchange=()=>{items.push(...$('file').files);$('file').value='';draw()};
+function draw(){
+  $('list').innerHTML=items.map((f,i)=>`<div class="it"><div class="pdf">PDF</div><span>${i+1}. ${esc(f.name)}</span><div class="mv"><button type="button" data-u="${i}" aria-label="لفوق">▲</button><button type="button" data-d="${i}" aria-label="لتحت">▼</button><button type="button" data-x="${i}" aria-label="حذف">×</button></div></div>`).join('');
+  $('go').hidden=items.length<2;$('msg').textContent=items.length===1?'اختر ملف ثاني على الأقل.':'';
+}
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.x!=null)items.splice(+d.x,1);
+  if(d.u!=null&&+d.u>0)[items[+d.u-1],items[+d.u]]=[items[+d.u],items[+d.u-1]];
+  if(d.d!=null&&+d.d<items.length-1)[items[+d.d+1],items[+d.d]]=[items[+d.d],items[+d.d+1]];
+  draw()};
+$('go').onclick=async()=>{
+  if(!window.PDFLib){$('msg').textContent='ما انحملت الأداة، تأكد من النت وحدّث الصفحة.';return}
+  $('go').disabled=true;$('msg').textContent='جاري الدمج…';
+  try{
+    const out=await PDFLib.PDFDocument.create();
+    for(const f of items){const src=await PDFLib.PDFDocument.load(await f.arrayBuffer(),{ignoreEncryption:true});const pages=await out.copyPages(src,src.getPageIndices());pages.forEach(p=>out.addPage(p))}
+    const blob=new Blob([await out.save()],{type:'application/pdf'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='merged.pdf';document.body.append(a);a.click();a.remove();
+    $('msg').textContent=`✅ جاهز: ${out.getPageCount()} صفحة · ${Math.round(blob.size/1024)} KB`;
+  }catch(e){console.error(e);$('msg').textContent='ما قدرنا نفتح أحد الملفات. ممكن يكون محمي بكلمة سر.'}
+  $('go').disabled=false};
+}
+</script>
+</body>
+</html>

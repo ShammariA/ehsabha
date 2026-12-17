@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحويل الصور إلى PDF مجاناً من الجوال | احسبها</title>
+<meta name="description" content="حوّل صور الجوال (الهوية، الشهادات، المستندات) إلى ملف PDF واحد مجاناً، ورتبها وحدد الحجم. الصور ما تطلع من جوالك.">
+<link rel="icon" href="icon.png">
+<link rel="canonical" href="https://shammaria.github.io/ehsabha/img2pdf.html">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="tools.css">
+</head>
+<body>
+<header><div class="wrap bar"><a class="logo" href="./">احسبها</a><a href="./" class="back">كل الأدوات</a></div></header>
+<main class="wrap">
+  <h1>تحويل الصور إلى PDF</h1>
+  <p class="lead">اختر صور مستنداتك، رتبها، وتطلع لك في ملف PDF واحد جاهز للرفع. <strong>صورك ما تطلع من جوالك.</strong></p>
+  <div class="tool">
+    <label class="drop" for="file"><div><b>🖼️ اختر الصور</b><br><span>تقدر تختار أكثر من صورة</span></div></label>
+    <input id="file" type="file" accept="image/*" multiple hidden>
+    <div class="list" id="list"></div>
+    <div class="two" id="opts" hidden>
+      <div><label for="page">حجم الصفحة</label><select id="page"><option value="a4">A4</option><option value="fit">نفس حجم الصورة</option></select></div>
+      <div><label for="q">الجودة</label><select id="q"><option value="0.85">عالية</option><option value="0.7" selected>متوسطة (حجم أصغر)</option><option value="0.5">منخفضة (أصغر حجم)</option></select></div>
+    </div>
+    <button type="button" class="dl" id="go" hidden>⬇️ حمّل ملف PDF</button>
+    <p class="msg" id="msg"></p>
+  </div>
+  <article>
+    <h2>كيف أحول الصور إلى PDF من الجوال؟</h2>
+    <p>اضغط "اختر الصور" واختر صور المستندات من الاستوديو، ورتبها بالأسهم، وبعدين اضغط تحميل. يطلع لك ملف PDF واحد فيه كل الصور، كل صورة في صفحة.</p>
+    <h2>ليش ملف PDF واحد؟</h2>
+    <p>أغلب المواقع الحكومية والجامعات تطلب المستندات بصيغة PDF، وأحياناً تسمح بملف واحد بس. هذي الأداة تجمع كل الصور في ملف واحد.</p>
+  </article>
+</main>
+<footer class="wrap">احسبها: أدوات عربية مجانية · <a href="privacy.html">الخصوصية</a></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+let items=[];
+$('file').onchange=async()=>{for(const f of $('file').files){items.push({f,url:URL.createObjectURL(f)})}$('file').value='';draw()};
+function draw(){
+  $('list').innerHTML=items.map((it,i)=>`<div class="it"><img src="${it.url}" alt=""><span>صفحة ${i+1}</span><div class="mv"><button type="button" data-u="${i}" aria-label="لفوق">▲</button><button type="button" data-d="${i}" aria-label="لتحت">▼</button><button type="button" data-x="${i}" aria-label="حذف">×</button></div></div>`).join('');
+  const has=items.length>0;$('opts').hidden=!has;$('go').hidden=!has;$('msg').textContent=has?`${items.length} صورة`:'';
+}
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.x!=null)items.splice(+d.x,1);
+  if(d.u!=null&&+d.u>0)[items[+d.u-1],items[+d.u]]=[items[+d.u],items[+d.u-1]];
+  if(d.d!=null&&+d.d<items.length-1)[items[+d.d+1],items[+d.d]]=[items[+d.d],items[+d.d+1]];
+  draw()};
+async function toJpeg(f,q){const b=await createImageBitmap(f,{imageOrientation:'from-image'});const sc=Math.min(1,2200/Math.max(b.width,b.height));
+  const c=document.createElement('canvas');c.width=Math.round(b.width*sc);c.height=Math.round(b.height*sc);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(b,0,0,c.width,c.height);
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',q));return{bytes:new Uint8Array(await blob.arrayBuffer()),w:c.width,h:c.height}}
+$('go').onclick=async()=>{
+  if(!window.PDFLib){$('msg').textContent='ما انحملت الأداة، تأكد من النت وحدّث الصفحة.';return}
+  $('go').disabled=true;$('msg').textContent='جاري التحويل…';
+  try{
+    const doc=await PDFLib.PDFDocument.create(),q=+$('q').value,a4=$('page').value==='a4';
+    for(const it of items){const j=await toJpeg(it.f,q);const im=await doc.embedJpg(j.bytes);
+      if(a4){const W=595.28,H=841.89,m=24,s=Math.min((W-2*m)/j.w,(H-2*m)/j.h);const p=doc.addPage([W,H]);p.drawImage(im,{x:(W-j.w*s)/2,y:(H-j.h*s)/2,width:j.w*s,height:j.h*s})}
+      else{const p=doc.addPage([j.w*0.75,j.h*0.75]);p.drawImage(im,{x:0,y:0,width:j.w*0.75,height:j.h*0.75})}}
+    const out=await doc.save();const blob=new Blob([out],{type:'application/pdf'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='documents.pdf';document.body.append(a);a.click();a.remove();
+    $('msg').textContent=`✅ جاهز: ${items.length} صفحة · ${Math.round(blob.size/1024)} KB`;
+  }catch(e){console.error(e);$('msg').textContent='صار خطأ، جرب صور ثانية.'}
+  $('go').disabled=false};
+}
+</script>
+</body>
+</html>

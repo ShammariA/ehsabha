@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ضغط ملف PDF وتصغير حجمه مجاناً | احسبها</title>
+<meta name="description" content="صغّر حجم ملف PDF عشان ترفعه في المواقع الحكومية والجامعات، مجاناً ومن الجوال. مناسب للمستندات الممسوحة والصور. ملفك ما يطلع من جهازك.">
+<link rel="icon" href="icon.png">
+<link rel="canonical" href="https://shammaria.github.io/ehsabha/compress-pdf.html">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="tools.css">
+</head>
+<body>
+<header><div class="wrap bar"><a class="logo" href="./">احسبها</a><a href="./" class="back">كل الأدوات</a></div></header>
+<main class="wrap">
+  <h1>ضغط ملف PDF</h1>
+  <p class="lead">صغّر حجم ملف PDF عشان يقبله الموقع. <strong>ملفك ما يطلع من جهازك.</strong></p>
+  <div class="tool">
+    <label class="drop" for="file"><div><b>📄 اختر ملف PDF</b><br><span>مستند ممسوح أو فيه صور</span></div></label>
+    <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+    <div class="two" id="opts" hidden>
+      <div><label for="lvl">قوة الضغط</label><select id="lvl"><option value="1.6,0.7">خفيف (جودة عالية)</option><option value="1.3,0.55" selected>متوسط</option><option value="1,0.4">قوي (أصغر حجم)</option></select></div>
+      <div><label>الملف</label><p class="msg" id="name" style="margin:10px 0 0"></p></div>
+    </div>
+    <button type="button" class="dl" id="go" hidden>🗜️ اضغط وحمّل</button>
+    <p class="msg" id="msg"></p>
+  </div>
+  <p class="small">الأداة تحوّل كل صفحة لصورة مضغوطة، فالنص ما يصير قابل للنسخ بعدها. ممتازة للمستندات الممسوحة والصور.</p>
+  <article>
+    <h2>كيف أصغر حجم ملف PDF؟</h2>
+    <p>اختر الملف، واختر قوة الضغط، واضغط "اضغط وحمّل". لو الحجم للحين كبير، جرب "قوي".</p>
+    <h2>ليش ملفي كبير؟</h2>
+    <p>غالباً لأنه ممسوح بالجوال أو السكانر بجودة عالية. الضغط يقلل الجودة شوي بدون ما يأثر على قراءة المستند.</p>
+  </article>
+</main>
+<footer class="wrap">احسبها: أدوات عربية مجانية · <a href="privacy.html">الخصوصية</a></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+let file=null;
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+$('file').onchange=()=>{file=$('file').files[0]||null;$('opts').hidden=!file;$('go').hidden=!file;$('name').textContent=file?`${file.name} · ${Math.round(file.size/1024)} KB`:'';$('msg').textContent=''};
+$('go').onclick=async()=>{
+  if(!window.PDFLib||!window.pdfjsLib){$('msg').textContent='ما انحملت الأداة، تأكد من النت وحدّث الصفحة.';return}
+  $('go').disabled=true;
+  try{
+    const [scale,q]=$('lvl').value.split(',').map(Number);
+    const src=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
+    const out=await PDFLib.PDFDocument.create();
+    for(let i=1;i<=src.numPages;i++){
+      $('msg').textContent=`جاري الضغط… صفحة ${i} من ${src.numPages}`;
+      const pg=await src.getPage(i),vp1=pg.getViewport({scale:1}),vp=pg.getViewport({scale});
+      const c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
+      await pg.render({canvasContext:g,viewport:vp}).promise;
+      const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',q));const im=await out.embedJpg(new Uint8Array(await blob.arrayBuffer()));
+      const p=out.addPage([vp1.width,vp1.height]);p.drawImage(im,{x:0,y:0,width:vp1.width,height:vp1.height});
+    }
+    const res=new Blob([await out.save()],{type:'application/pdf'});
+    if(res.size>=file.size){$('msg').textContent='الملف أصلاً مضغوط، ما قدرنا نصغره أكثر. جرب "قوي".';}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(res);a.download=file.name.replace(/\.pdf$/i,'')+'-small.pdf';document.body.append(a);a.click();a.remove();
+      $('msg').textContent=`✅ من ${Math.round(file.size/1024)} KB إلى ${Math.round(res.size/1024)} KB`}
+  }catch(e){console.error(e);$('msg').textContent='ما قدرنا نفتح الملف. ممكن يكون محمي بكلمة سر.'}
+  $('go').disabled=false};
+}
+</script>
+</body>
+</html>
