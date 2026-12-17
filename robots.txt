@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shammaria.github.io/ehsabha/sitemap.xml
